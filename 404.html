@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JAS - Video Editing & Creative Studio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg-secondary: #12121a;
+      --fg: #f0f0f5;
+      --muted: #71718a;
+      --accent-orange: #ff6b35;
+      --accent-amber: #ffb84d;
+      --border: #2a2a3a;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+    .logo .orange { color: var(--accent-orange); }
+    .error-code {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(80px, 10vw, 150px);
+      font-weight: 900;
+      color: var(--accent-orange);
+      margin-bottom: 24px;
+    }
+    .error-text {
+      font-size: 24px;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      background: var(--accent-orange);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(255, 107, 53, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <a href="#/" class="logo">JAS<span class="orange">.</span></a>
+  <div class="error-code">404</div>
+  <p class="error-text">The page you're looking for doesn't exist</p>
+  <a href="/" class="btn">GO HOME</a>
+</body>
+</html>

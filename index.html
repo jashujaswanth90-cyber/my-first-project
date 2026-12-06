@@ -1,732 +1,2201 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090a09">
-<meta name="description" content="Jaswanth - Professional video editing, cinematic post-production, motion graphics and website design. Your vision, my craft.">
-<title>Jaswanth | Video Editing & Creative Studio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JAS - Video Editing & Creative Studio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <style>
+    /* CSS Variables */
+    :root {
+      --bg: #0a0a0f;
+      --bg-secondary: #12121a;
+      --fg: #f0f0f5;
+      --muted: #71718a;
+      --accent-orange: #ff6b35;
+      --accent-amber: #ffb84d;
+      --accent-gold: #ffd93d;
+      --card: #1a1a24;
+      --border: #2a2a3a;
+    }
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-<style>
-:root {
-  --bg:#090a09;
-  --panel:#111311;
-  --panel2:#171a16;
-  --white:#f4f5ed;
-  --muted:#999e94;
-  --line:#292d27;
-  --accent:#c3f36b;
-  --font:'Manrope',sans-serif;
-  --mono:'DM Mono',monospace;
-}
+    html {
+      font-family: 'Inter', sans-serif;
+    }
 
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{background:var(--bg);color:var(--white);font-family:var(--font);overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit}
-img{max-width:100%;display:block}
-.container{width:min(1160px,88%);margin:auto}
-.mono{font-family:var(--mono);font-size:10px;letter-spacing:1.7px;color:var(--muted)}
-.green{color:var(--accent)}
-.section{padding:110px 0;border-bottom:1px solid var(--line)}
-.eyebrow{display:flex;align-items:center;gap:10px}
-.eyebrow:before{content:"";width:24px;height:1px;background:var(--accent)}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}
-.section-head h2{font-size:clamp(38px,6vw,65px);letter-spacing:-3px;line-height:1.08;margin-top:15px}
-.section-head>p{max-width:340px;color:var(--muted);font-size:13px;line-height:1.9}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 23px;background:var(--accent);color:#11150c;font-size:11px;font-weight:800;letter-spacing:.5px;transition:.3s;border:1px solid var(--accent)}
-.btn:hover{background:transparent;color:var(--accent);transform:translateY(-3px)}
-.btn-outline{background:transparent;color:var(--white);border-color:var(--line)}
-.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
-.tag{display:inline-block;border:1px solid var(--line);padding:7px 11px;font-size:10px;color:#c5c9bf}
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
 
-/* Navigation */
-nav{height:76px;position:sticky;top:0;z-index:100;background:#090a09ed;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%}
-.logo{font-size:25px;font-weight:800;letter-spacing:-2px}
-.logo span{color:var(--accent)}
-.nav-links{display:flex;gap:27px;align-items:center}
-.nav-links a{font-size:10px;font-weight:700;color:#b7bcb1;letter-spacing:.5px;transition:.2s}
-.nav-links a:hover{color:var(--accent)}
-.nav-cta{border:1px solid var(--accent);padding:11px 15px;color:var(--accent)!important}
-.menu-btn{display:none;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+    /* Custom Cursor */
+    .cursor-dot {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: var(--accent-orange);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.1s ease-out;
+    }
 
-/* Hero */
-.hero{min-height:690px;position:relative;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero:before{content:"";position:absolute;width:650px;height:650px;right:-150px;top:20px;background:radial-gradient(circle,#c3f36b15,transparent 68%);pointer-events:none}
-.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(90deg,black,transparent 85%);pointer-events:none}
-.hero-content{position:relative;z-index:2;padding:100px 0}
-.availability{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:30px;margin-bottom:32px}
-.pulse{height:7px;width:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent)}
-.hero h1{font-size:clamp(62px,10.5vw,125px);line-height:.91;letter-spacing:-8px;font-weight:800;margin-top:10px}
-.hero .outline{-webkit-text-stroke:1px #e8e9df;color:transparent}
-.hero-copy{max-width:520px;font-size:14px;color:var(--muted);line-height:1.95;margin-top:30px}
-.hero-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:33px}
-.hero-bottom{position:absolute;bottom:30px;right:6%;z-index:2}
-.hero-side{position:absolute;right:7%;top:32%;width:270px;height:300px;border:1px solid #ffffff13;display:flex;align-items:center;justify-content:center;transform:rotate(7deg);background:linear-gradient(145deg,#1c2416,#10110f 65%);box-shadow:0 30px 100px #000}
-.hero-side:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9ff9c,#668b3d 60%,#1c2814);filter:blur(1px);box-shadow:0 0 70px #c3f36b30}
-.hero-side-text{position:relative;z-index:1;text-align:center;font-weight:800;font-size:29px;letter-spacing:-2px}
-.hero-side-text small{display:block;font:10px var(--mono);letter-spacing:3px;color:#d8e9bb;margin-top:8px}
+    .cursor-ring {
+      position: fixed;
+      width: 32px;
+      height: 32px;
+      border: 2px solid var(--accent-orange);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, border-color 0.2s;
+    }
 
-/* Offer */
-.offer{background:var(--accent);color:#10140a;padding:27px 0;overflow:hidden}
-.offer-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}
-.offer-label{font:10px var(--mono);letter-spacing:2px;color:#3b4a2a}
-.offer h2{font-size:clamp(20px,3.3vw,34px);font-weight:800;letter-spacing:-1.5px;margin-top:5px}
-.offer p{font-size:12px;color:#39472a;margin-top:5px}
-.offer .btn{background:#111;color:var(--accent);border-color:#111;white-space:nowrap}
-.offer .btn:hover{background:transparent;color:#111}
+    .cursor-dot.hovering,
+    .cursor-ring.hovering {
+      width: 20px;
+      height: 20px;
+      border-width: 4px;
+    }
 
-/* About */
-.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:70px}
-.about-copy{font-size:19px;line-height:1.95;color:#b6bbb1}
-.about-copy strong{color:var(--white)}
-.about-quote{border-left:2px solid var(--accent);padding:15px 20px;margin-top:28px;font-size:16px;font-weight:600;line-height:1.7}
-.about-details{border-top:1px solid var(--line)}
-.about-row{display:flex;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);font-size:11px}
-.about-row span:first-child{color:var(--muted)}
-.about-row strong{text-align:right}
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .cursor-dot,
+      .cursor-ring {
+        display: none !important;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
 
-/* Services */
-.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.service-card{padding:29px;background:var(--panel);border:1px solid var(--line);transition:.3s;position:relative;overflow:hidden}
-.service-card:hover{border-color:var(--accent);transform:translateY(-4px)}
-.service-top{display:flex;justify-content:space-between;align-items:center}
-.service-number{font:11px var(--mono);color:var(--accent)}
-.service-icon{font-size:24px}
-.service-card h3{font-size:20px;margin:24px 0 11px;letter-spacing:-.5px}
-.service-card p{font-size:12px;color:var(--muted);line-height:1.9}
-.service-card ul{list-style:none;margin-top:20px;display:grid;gap:10px}
-.service-card li{font-size:11px;color:#c5c9bf}
-.service-card li:before{content:"↗";color:var(--accent);margin-right:10px}
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 32px 64px 20px;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-/* Software */
-.software-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.software-card{border:1px solid var(--line);background:var(--panel);padding:30px}
-.software-card h3{font-size:20px;margin:13px 0 8px}
-.software-card p{font-size:12px;color:var(--muted);line-height:1.8}
-.software-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}
-.software-list span{border:1px solid var(--line);padding:10px 12px;font-size:11px;color:#d6dacd}
-.software-card.featured{border-color:#53663c;background:linear-gradient(135deg,#192015,#111311)}
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--fg);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
 
-/* Portfolio */
-.portfolio-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.work-card{border:1px solid var(--line);background:var(--panel);overflow:hidden;transition:.3s}
-.work-card:hover{transform:translateY(-5px);border-color:var(--accent)}
-.work-image{height:260px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,#353025,#12130f)}
-.work-image:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#c3f36b3d,transparent 55%)}
-.work-image strong{font-size:38px;letter-spacing:-2px;z-index:1}
-.work-card:nth-child(2) .work-image{background:linear-gradient(135deg,#2d213b,#111)}
-.work-card:nth-child(3) .work-image{background:linear-gradient(135deg,#19313b,#111)}
-.work-card:nth-child(4) .work-image{background:linear-gradient(135deg,#44261e,#111)}
-.work-card:nth-child(2) .work-image:before{background:radial-gradient(circle,#c79aff45,transparent 60%)}
-.work-card:nth-child(3) .work-image:before{background:radial-gradient(circle,#8bdcff45,transparent 60%)}
-.work-card:nth-child(4) .work-image:before{background:radial-gradient(circle,#ffad8645,transparent 60%)}
-.work-info{padding:24px}
-.work-info h3{font-size:18px;margin:10px 0}
-.work-info p{font-size:12px;color:var(--muted);line-height:1.8}
-.work-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}
-.instagram-callout{margin-top:30px;padding:30px;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--panel)}
-.instagram-callout p{font-size:13px;color:var(--muted);margin-top:7px}
+    .logo-span {
+      color: var(--accent-orange);
+    }
 
-/* Why */
-.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.why-card{padding:27px;border:1px solid var(--line);background:var(--panel)}
-.why-card .number{font:11px var(--mono);color:var(--accent)}
-.why-card h3{font-size:17px;margin:18px 0 9px}
-.why-card p{font-size:12px;color:var(--muted);line-height:1.9}
-.special-note{margin-top:25px;padding:23px;background:#c3f36b12;border:1px solid #c3f36b55;font-size:13px;line-height:1.8}
-.special-note strong{color:var(--accent)}
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
 
-/* Process */
-.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.process-card{padding:24px 19px;background:var(--panel);border:1px solid var(--line)}
-.process-card .number{font:12px var(--mono);color:var(--accent)}
-.process-card h3{font-size:15px;margin:22px 0 10px}
-.process-card p{font-size:11px;color:var(--muted);line-height:1.9}
-.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-top:55px}
-.check-card{border-top:1px solid var(--line);padding-top:25px}
-.check-card h3{font-size:18px;margin-bottom:20px}
-.check-card ul{list-style:none;display:grid;gap:13px}
-.check-card li{font-size:12px;color:var(--muted)}
-.check-card li:before{content:"✓";color:var(--accent);margin-right:11px}
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+      position: relative;
+    }
 
-/* CTA */
-.final-cta{padding:100px 0;background:var(--accent);color:#10140b}
-.final-cta .mono{color:#46552f}
-.final-cta h2{font-size:clamp(45px,8vw,90px);letter-spacing:-5px;line-height:1;margin:25px 0}
-.final-cta p{font-size:13px;line-height:1.9;max-width:560px;color:#3e4a2e}
-.final-cta .btn{background:#10140b;color:var(--accent);border-color:#10140b;margin-top:28px}
-.final-cta .btn:hover{background:transparent;color:#10140b}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:40px}
-.contact-item{padding:22px;border:1px solid #647b40}
-.contact-item span{font:10px var(--mono);color:#506137}
-.contact-item h3{font-size:16px;margin-top:10px}
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-orange);
+      transition: width 0.3s;
+    }
 
-/* Footer */
-footer{padding:30px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);font-size:10px}
-.footer-links{display:flex;gap:20px}
-.footer-links a:hover{color:var(--accent)}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
+    .nav-links a:hover {
+      color: var(--fg);
+    }
 
-@media(max-width:900px){
- .nav-links{gap:15px}
- .nav-links a{font-size:9px}
- .hero-side{right:4%;width:210px;height:240px;opacity:.7}
- .hero-side-text{font-size:23px}
- .process-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:700px){
- nav{padding:0 6%}
- .menu-btn{display:block}
- .nav-links{display:none;position:absolute;top:76px;left:0;width:100%;background:#101210;padding:25px 7%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
- .nav-links.open{display:flex}
- .nav-links a{font-size:12px}
- .hero{min-height:650px}
- .hero-content{padding:95px 0}
- .hero h1{letter-spacing:-4px;font-size:clamp(58px,13vw,90px)}
- .hero-side{width:130px;height:150px;right:5%;top:auto;bottom:90px;opacity:.45}
- .hero-side:before{width:95px;height:95px}
- .hero-side-text{font-size:15px}
- .hero-side-text small{font-size:7px}
- .hero-bottom{display:none}
- .offer-inner{align-items:flex-start;flex-direction:column}
- .section{padding:78px 0}
- .section-head{align-items:flex-start;flex-direction:column}
- .section-head h2{letter-spacing:-2px}
- .about-grid{grid-template-columns:1fr;gap:35px}
- .about-copy{font-size:16px}
- .services-grid,.portfolio-grid,.software-grid,.why-grid{grid-template-columns:1fr}
- .work-image{height:220px}
- .process-grid{grid-template-columns:1fr 1fr}
- .check-grid{grid-template-columns:1fr;gap:30px}
- .instagram-callout{align-items:flex-start;flex-direction:column}
- .final-cta h2{letter-spacing:-3px}
- .contact-grid{grid-template-columns:1fr}
- footer{align-items:flex-start;flex-direction:column}
-}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-}
-</style>
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: inline-block;
+      padding: 12px 28px;
+      background: transparent;
+      border: 2px solid var(--accent-orange);
+      color: var(--accent-orange);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-orange);
+      color: var(--bg);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      padding: 0 64px;
+      text-align: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 107, 53, 0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(255, 184, 77, 0.1), transparent);
+      pointer-events: none;
+    }
+
+    .hero-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .hero-brand .orange {
+      color: var(--accent-orange);
+    }
+
+    .hero-brand .gold {
+      color: var(--accent-gold);
+    }
+
+    .headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(64px, 12vw, 120px);
+      font-weight: 900;
+      letter-spacing: -3px;
+      margin-bottom: 48px;
+      line-height: 1.1;
+    }
+
+    .headline .line1 {
+      display: block;
+    }
+
+    .headline .line2 {
+      display: block;
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .headline .line2 span {
+      color: var(--accent-orange);
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 64px;
+      max-width: 640px;
+      font-weight: 400;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 36px;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--accent-orange);
+      color: var(--bg);
+      border: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(255, 107, 53, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--fg);
+      border: 2px solid var(--fg);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-orange);
+      color: var(--bg);
+    }
+
+    /* Floating Elements */
+    .floating-element {
+      position: absolute;
+      border: 2px solid var(--accent-orange);
+      opacity: 0.6;
+    }
+
+    .float-1 {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      top: 20%;
+      left: -10%;
+      animation: float1 6s ease-in-out infinite;
+    }
+
+    .float-2 {
+      width: 150px;
+      height: 150px;
+      top: 60%;
+      right: -5%;
+      animation: float2 7s ease-in-out infinite;
+    }
+
+    .float-3 {
+      width: 80px;
+      height: 80px;
+      top: 15%;
+      left: 10%;
+      animation: float3 5s ease-in-out infinite;
+    }
+
+    @keyframes float1 {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(180deg); }
+    }
+
+    @keyframes float2 {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(30px) rotate(180deg); }
+    }
+
+    @keyframes float3 {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+    }
+
+    /* Divider */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-orange), transparent);
+      margin: 48px 0;
+    }
+
+    /* Section Padding */
+    .section {
+      padding: 120px 64px;
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding: 80px 32px;
+      }
+    }
+
+    /* Free Offer Section */
+    .offer {
+      background: linear-gradient(135deg, var(--bg-secondary), var(--bg));
+      border: 1px solid var(--border);
+      border-radius: 0;
+      padding: 80px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .offer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(255, 184, 77, 0.15), transparent 50%),
+        radial-gradient(ellipse at 70% 80%, rgba(255, 107, 53, 0.1), transparent 50%);
+      pointer-events: none;
+    }
+
+    .offer .headline {
+      font-size: clamp(48px, 10vw, 80px);
+      margin-bottom: 24px;
+    }
+
+    .offer .subtitle {
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    /* About Section */
+    .about {
+      background: var(--bg);
+      padding: 120px 64px;
+    }
+
+    @media (max-width: 768px) {
+      .about {
+        padding: 80px 32px;
+      }
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    .about-content {
+      padding-right: 40px;
+    }
+
+    .about-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 700;
+      margin-bottom: 32px;
+      line-height: 1.2;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .about-content .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--accent-orange);
+      margin: 32px 0;
+    }
+
+    .about-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .about-visual .profile-circle {
+      width: 300px;
+      height: 300px;
+      background: linear-gradient(135deg, var(--accent-orange), var(--accent-amber));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .about-visual .profile-circle::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-orange);
+      opacity: 0.3;
+      animation: pulse-ring 3s ease-out infinite;
+    }
+
+    .about-visual .profile-circle span {
+      color: var(--bg);
+      font-size: 48px;
+      font-weight: bold;
+      z-index: 1;
+    }
+
+    .about-visual p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.3; }
+      50% { transform: scale(1.1); opacity: 0.1; }
+      100% { transform: scale(1); opacity: 0.3; }
+    }
+
+    /* Services Section */
+    .services {
+      background: var(--bg);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      padding: 48px 32px;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-orange), var(--accent-gold));
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-card:hover {
+      transform: translateY(-12px);
+      border-color: var(--accent-orange);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 24px;
+    }
+
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Portfolio Section */
+    .portfolio {
+      background: var(--bg);
+      padding: 120px 64px;
+    }
+
+    @media (max-width: 768px) {
+      .portfolio {
+        padding: 80px 32px;
+      }
+    }
+
+    .portfolio-header {
+      max-width: 1400px;
+      margin: 0 auto 80px;
+      text-align: center;
+    }
+
+    .portfolio-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .portfolio-filters {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 64px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
+    }
+
+    .portfolio-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 1024px) {
+      .portfolio-gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .portfolio-gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .portfolio-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      overflow: hidden;
+      aspect-ratio: 16/10;
+      transition: all 0.4s;
+      opacity: 0;
+      transform: translateY(40px);
+      display: block;
+    }
+
+    .portfolio-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .portfolio-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+
+    .portfolio-card:hover .portfolio-img {
+      transform: scale(1.05);
+    }
+
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(10, 10, 15, 0.95));
+      opacity: 1;
+      transition: opacity 0.4s;
+    }
+
+    .portfolio-card:hover .portfolio-overlay {
+      opacity: 1;
+      background: linear-gradient(180deg, transparent 30%, rgba(10, 10, 15, 0.95));
+    }
+
+    .portfolio-text {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 32px;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.4s;
+    }
+
+    .portfolio-card:hover .portfolio-text {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .portfolio-text h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .portfolio-text p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Creative Toolkit */
+    .toolkit {
+      background: var(--bg);
+    }
+
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+    }
+
+    .toolkit-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      padding: 32px 20px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .toolkit-item:hover {
+      border-color: var(--accent-orange);
+    }
+
+    .toolkit-icon {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 20px;
+    }
+
+    /* Why Work With Me */
+    .why {
+      background: var(--bg);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .why-card {
+      padding: 48px 32px;
+      text-align: center;
+    }
+
+    .why-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 24px;
+    }
+
+    .why-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .why-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Workflow Section */
+    .workflow {
+      background: var(--bg-secondary);
+      padding: 120px 64px;
+    }
+
+    @media (max-width: 768px) {
+      .workflow {
+        padding: 80px 32px;
+      }
+    }
+
+    .workflow-header {
+      max-width: 1400px;
+      margin: 0 auto 80px;
+      text-align: center;
+    }
+
+    .workflow-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .workflow-track {
+      position: relative;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .workflow-track::before {
+      content: '';
+      position: absolute;
+      top: 60px;
+      left: 5%;
+      right: 5%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-orange), transparent);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    .workflow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 768px) {
+      .workflow-steps {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .workflow-track::before {
+        top: 30px;
+        left: 60px;
+        right: auto;
+        width: 2px;
+        height: 100%;
+        background: linear-gradient(180deg, transparent, var(--accent-orange), transparent);
+      }
+    }
+
+    .workflow-step {
+      position: relative;
+      padding: 40px 24px 60px;
+    }
+
+    .workflow-step::before {
+      content: '';
+      position: absolute;
+      top: 60px;
+      left: 50%;
+      width: 16px;
+      height: 16px;
+      background: var(--accent-orange);
+      border: 3px solid var(--bg-secondary);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      box-shadow: 0 0 0 4px var(--accent-orange);
+    }
+
+    @media (max-width: 768px) {
+      .workflow-step::before {
+        top: 40px;
+        left: 60px;
+        transform: translateX(-50%);
+      }
+    }
+
+    .workflow-step .number {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--accent-orange);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .workflow-step .number .roman {
+      font-size: 24px;
+      vertical-align: top;
+      margin-left: 4px;
+    }
+
+    .workflow-step h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .workflow-step p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 64px 64px 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 64px;
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--fg);
+    }
+
+    .footer-brand .orange {
+      color: var(--accent-orange);
+    }
+
+    .footer-links h4 {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      font-size: 14px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-orange);
+    }
+
+    .footer-bottom {
+      margin-top: 60px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-bottom p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-cta {
+      display: inline-block;
+      padding: 12px 28px;
+      background: var(--accent-orange);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Email Modal */
+    .email-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1001;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .email-modal.active {
+      display: flex;
+    }
+
+    .email-content {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 48px 64px;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    .email-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin-bottom: 24px;
+    }
+
+    .email-content p {
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .email-content input {
+      width: 100%;
+      padding: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .email-content .btn-primary {
+      width: 100%;
+      padding: 14px;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 32px;
+      height: 32px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-orange);
+    }
+
+    /* Layout recovery: keep portfolio content visible even if animation libraries fail to load. */
+    .portfolio {
+      padding-top: 150px;
+      scroll-margin-top: 110px;
+    }
+
+    .portfolio-header {
+      margin-bottom: 40px;
+    }
+
+    .portfolio-filters {
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .portfolio-gallery {
+      position: relative;
+      min-height: 220px;
+    }
+
+    .portfolio-card {
+      position: relative;
+      opacity: 1;
+      transform: none;
+      min-width: 0;
+    }
+
+    .portfolio-card.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    nav {
+      min-height: 88px;
+      gap: 28px;
+      background: rgba(10, 10, 15, 0.92);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-links {
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      row-gap: 10px;
+      column-gap: clamp(16px, 2.2vw, 36px);
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        padding: 18px 24px;
+        min-height: auto;
+        flex-wrap: wrap;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        gap: 12px 20px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .nav-cta {
+        padding: 10px 16px;
+        font-size: 12px;
+      }
+
+      .portfolio {
+        padding: 135px 24px 80px;
+      }
+
+      .portfolio-filters {
+        gap: 10px;
+      }
+
+      .filter-btn {
+        padding: 10px 14px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      nav {
+        padding: 14px 18px;
+      }
+
+      .nav-links {
+        gap: 8px 14px;
+      }
+
+      .nav-links a {
+        font-size: 10px;
+      }
+
+      .portfolio {
+        padding: 125px 18px 64px;
+      }
+
+      .portfolio-gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  </style>
 </head>
-
 <body>
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
 
-<!-- NAVIGATION -->
-<nav>
-  <a href="#home" class="logo">JAS<span>.</span></a>
-  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  <div class="nav-links" id="navLinks">
-    <a href="#about">ABOUT</a>
-    <a href="#services">SERVICES</a>
-    <a href="#work">PORTFOLIO</a>
-    <a href="#software">TOOLS</a>
-    <a href="#process">PROCESS</a>
-    <a href="#contact" class="nav-cta">LET'S TALK ↗</a>
-  </div>
-</nav>
+  <!-- Navigation -->
+  <nav>
+    <a href="#" class="logo">JAS<span class="logo-span">.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#services">SERVICES</a></li>
+      <li><a href="#portfolio">PORTFOLIO</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">LET'S CONNECT</a>
+  </nav>
 
-<!-- HERO -->
-<header class="hero" id="home">
-  <div class="container hero-content reveal">
-    <div class="availability">
-      <span class="pulse"></span>
-      <span class="mono">VIDEO EDITING · POST-PRODUCTION · DESIGN</span>
-    </div>
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
 
-    <h1>
-      YOUR STORY.<br>
-      <span class="outline">MY</span><br>
-      <span class="green">CRAFT.</span>
-    </h1>
+    <h1 class="hero-brand">JAS</h1>
 
-    <p class="hero-copy">
-      Transform your raw footage into captivating visual stories.
-      From cinematic edits and motion graphics to creative websites,
-      I help bring your ideas to life with quality that respects your budget.
+    <h2 class="headline">
+      <span class="line1">YOUR STORY.</span>
+      <span class="line2">MY <span>CRAFT</span>.</span>
+    </h2>
+
+    <p class="subtitle">
+      VIDEO EDITING | MOTION DESIGN | CREATIVE EXPERIENCES
     </p>
 
-    <div class="hero-actions">
-      <a href="#work" class="btn">VIEW MY WORK ↗</a>
-      <a href="#contact" class="btn btn-outline">START A PROJECT</a>
-    </div>
-  </div>
+    <div class="divider"></div>
 
-  <div class="hero-side">
-    <div class="hero-side-text">FRAME<br>BY FRAME.<small>CREATIVE STUDIO</small></div>
-  </div>
-  <div class="hero-bottom mono">CREATIVE SERVICES / JASWANTH / 2026</div>
-</header>
-
-<!-- FREE OFFER -->
-<section class="offer">
-  <div class="container offer-inner">
-    <div>
-      <div class="offer-label">A SPECIAL WELCOME OFFER / LIMITED PROMOTION</div>
-      <h2>YOUR FIRST VIDEO EDIT. COMPLETELY FREE.</h2>
-      <p>Try my editing service with your first eligible project. Let's create something amazing.</p>
-    </div>
-    <a href="#contact" class="btn">GRAB THE OFFER ↗</a>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="section" id="about">
-  <div class="container reveal">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow mono">01 / ABOUT THE CREATOR</div>
-        <h2>BEHIND THE<br>EDIT.</h2>
-      </div>
-      <p>Every frame tells a story. My job is to make sure yours is unforgettable.</p>
+    <div style="display: flex; gap: 24px; margin-top: 80px; flex-wrap: wrap; justify-content: center;">
+      <a href="#contact" class="btn btn-primary">VIEW MY WORK</a>
+      <a href="#contact" class="btn btn-secondary">LET'S CONNECT</a>
     </div>
 
+    <!-- Floating Elements -->
+    <div class="floating-element float-1" style="background: radial-gradient(circle, var(--accent-orange), var(--accent-amber)); top: 20%; left: -10%;"></div>
+    <div class="floating-element float-2" style="background: radial-gradient(circle, var(--accent-amber), var(--accent-orange)); top: 60%; right: -5%;"></div>
+    <div class="floating-element float-3" style="border-color: var(--accent-orange); top: 15%; left: 10%;"></div>
+  </section>
+
+  <!-- Free Offer Section -->
+  <section class="offer" id="offer">
+    <div style="max-width: 640px; margin: 0 auto;">
+      <h2 class="headline" style="color: var(--fg);">
+        YOUR FIRST VIDEO EDIT.
+        <span style="color: var(--accent-orange);">100% FREE.</span>
+      </h2>
+      <p class="subtitle" style="color: var(--muted); margin: 32px auto 48px; max-width: 500px;">
+        Share your footage and I'll create a complete video edit at no cost. No strings attached.
+      </p>
+      <a href="#contact" class="btn btn-primary" style="width: 200px;">GET YOUR FREE EDIT</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
     <div class="about-grid">
-      <div>
-        <p class="about-copy">
-          Hey, I'm <strong>Jaswanth</strong> — a video editor and
-          creative enthusiast passionate about transforming ordinary
-          footage into extraordinary visual experiences.
-          <br><br>
-          Whether it's a cinematic short film, an engaging Instagram
-          Reel, a promotional video or an animated visual, I focus on
-          storytelling, creative detail and making every second count.
-          <br><br>
-          I also explore motion design, digital branding and
-          AI-assisted website creation to offer a broader creative service.
-          My approach is collaborative: your vision always comes first.
+      <div class="about-content">
+        <h2>ABOUT ME</h2>
+        <p>
+          I'm Jaswanth, a video editor and creative enthusiast passionate about transforming raw footage into captivating visual stories. Every frame tells a story, and my job is to make sure yours is unforgettable.
+        </p>
+        <div class="divider"></div>
+        <p>
+          I don't just edit videos. I help stories find their visual voice. From cinematic color grading to dynamic motion graphics, I blend technical precision with artistic vision to deliver content that engages and inspires.
+        </p>
+        <p style="margin-top: 24px;">
+          Based on my experience with corporate promos, social media reels, event highlights, and YouTube content, I understand what makes video content perform. Let's create something extraordinary together.
+        </p>
+      </div>
+      <div class="about-visual">
+        <div class="profile-circle">
+          <span>J</span>
+        </div>
+        <p>Video Editor & Creative Director</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2 style="text-align: center; margin-bottom: 80px;">SERVICES</h2>
+      <div class="services-grid">
+        <!-- Service 1: Video & Post-Production -->
+        <div class="service-card">
+          <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--accent-orange), var(--accent-amber)); margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+            <svg width="24" height="24" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v2h-8v4zM7 9h2v2H7V9zm0 4h5v2H7v-2zm-1-5h2v2h5v-2h-2v-2h-5v2H6z"/></svg>
+          </div>
+          <h3>Video & Post-Production</h3>
+          <p>Cinematic editing, color grading, and post-production for films, reels, and promotional content.</p>
+        </div>
+
+        <!-- Service 2: Motion & Animation -->
+        <div class="service-card">
+          <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--accent-amber), var(--accent-orange)); margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+            <svg width="24" height="24" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M8 8l-4 4l16-8l-4 4L8 8zM3 3v2h3v18H3V3zm16 0v2H5v-2h16zm0 0v2H5v-2h16zM5 15h2v2H5v-2zm4 0h2v2h5v-2h-2zm4 0h2v2h7v-2h-2zm-9 5h2v2H5v-2h2zm4 0h2v2h7V5h-2zm0-5h2V5h7v2H5zm5-8h2v2h7V5h-2z"/></svg>
+          </div>
+          <h3>Motion & Animation</h3>
+          <p>Logo animations, social media graphics, and AI-assisted motion design for dynamic visual content.</p>
+        </div>
+
+        <!-- Service 3: Web & Digital Design -->
+        <div class="service-card">
+          <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+            <svg width="24" height="24" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Web & Digital Design</h3>
+          <p>Portfolio sites, landing pages, and business websites using modern design and AI workflows.</p>
+        </div>
+
+        <!-- Service 4: Branding & Visual Identity -->
+        <div class="service-card">
+          <div style="width: 48px; height: 48px; background: #e83e8c; margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+            <svg width="24" height="24" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.5 6.5c0 .82-.33 1.65-.92 2.27L17.23 17H7.77L11.33 10.25c.6-.92.92-1.95.92-2.27s-.32-1.35-.92-2.27zM12 5c.83 0 1.5.67 1.5 1.5S12.83 8 12 8s-1.5-.67-1.5-1.5S11.17 5 12 5zm0 4c-1.1 0-2 .9-2 2s1.1 2 2 2s2-.9 2-2S13.1 9 12 9zm0 8c-1.1 0-2 .9-2 2s1.1 2 2 2s2-.9 2-2S13.1 13 12 13z"/></svg>
+          </div>
+          <h3>Branding & Visual Identity</h3>
+          <p>Logo design, color systems, and visual assets that define your brand's personality across all touchpoints.</p>
+        </div>
+
+        <!-- Service 5: Invitations & Creative Designs -->
+        <div class="service-card">
+          <div style="width: 48px; height: 48px; background: #4facfe; margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+            <svg width="24" height="24" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5S13.38 12 12 12zM5 7h14v2H5V7zm0 4h14v2H5v-2zm0 4h14v2H5v-2z"/></svg>
+          </div>
+          <h3>Invitations & Creative Designs</h3>
+          <p>Custom invitations, event materials, and creative prints for special occasions and brand events.</p>
+        </div>
+
+        <!-- Service 6: Content Enhancement -->
+        <div class="service-card">
+          <div style="width: 48px; height: 48px; background: #f09326; margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+            <svg width="24" height="24" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.5 6.5c0 .82-.33 1.65-.92 2.27L17.23 17H7.77L11.33 10.25c.6-.92.92-1.95.92-2.27s-.32-1.35-.92-2.27zM12 5c.83 0 1.5.67 1.5 1.5S12.83 8 12 8s-1.5-.67-1.5-1.5S11.17 5 12 5zm0 4c-1.1 0-2 .9-2 2s1.1 2 2 2s2-.9 2-2S13.1 9 12 9zm0 8c-1.1 0-2 .9-2 2s1.1 2 2 2s2-.9 2-2S13.1 13 12 13z"/></svg>
+          </div>
+          <h3>Content Enhancement</h3>
+          <p>Frame interpolation, quality upscaling, and visual polish to elevate existing footage to professional standards.</p>
+        </div>
+
+        <!-- Service 7: Creator & Business Support -->
+        <div class="service-card">
+          <div style="width: 48px; height: 48px; background: #7209b7; margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+            <svg width="24" height="24" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.5 6.5c0 .82-.33 1.65-.92 2.27L17.23 17H7.77L11.33 10.25c.6-.92.92-1.95.92-2.27s-.32-1.35-.92-2.27zM12 5c.83 0 1.5.67 1.5 1.5S12.83 8 12 8s-1.5-.67-1.5-1.5S11.17 5 12 5zm0 4c-1.1 0-2 .9-2 2s1.1 2 2 2s2-.9 2-2S13.1 9 12 9zm0 8c-1.1 0-2 .9-2 2s1.1 2 2 2s2-.9 2-2S13.1 13 12 13z"/></svg>
+          </div>
+          <h3>Creator & Business Support</h3>
+          <p>Consulting, rate planning, and business frameworks for creative professionals looking to grow their practice.</p>
+        </div>
+
+        <!-- Service 8: Technical & Delivery -->
+        <div class="service-card">
+          <div style="width: 48px; height: 48px; background: #575fcf; margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+            <svg width="24" height="24" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14c-1.66 0-3.03-1.34-3.03-3s1.37-3 3.03-3 3.03 1.34 3.03 3-1.37 3-3.03 3zM1 7l5 5v10l5 5H1zM2 12h4v2H2v-2zm0 4h6v2H2v-2zm5-15v2h14l5 5v10l-5 5H2l-5 5v-10l5-5V2l-5-5zm0 18l5-5h-4l-5 5h4z"/></svg>
+          </div>
+          <h3>Technical & Delivery</h3>
+          <p>Format conversion, optimization, and delivery across all platforms including web, broadcast, and social media.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section class="portfolio" id="portfolio">
+    <div class="portfolio-header">
+      <h2>PORTFOLIO</h2>
+    </div>
+    <div class="portfolio-filters">
+      <button class="filter-btn active" data-filter="all">ALL</button>
+      <button class="filter-btn" data-filter="corporate">Corporate & Brand Films</button>
+      <button class="filter-btn" data-filter="short">Short-Form Content</button>
+      <button class="filter-btn" data-filter="event">Event Highlights</button>
+      <button class="filter-btn" data-filter="youtube">YouTube Content</button>
+    </div>
+    <div class="portfolio-gallery" id="portfolioGallery">
+      <!-- Portfolio Item 1 - Corporate -->
+      <div class="portfolio-card" data-category="corporate">
+        <img src="https://images.unsplash.com/photo-1542744094-dcb5d599c755?w=800&h=500&fit=crop" alt="Corporate Video" class="portfolio-img" loading="lazy">
+        <div class="portfolio-overlay"></div>
+        <div class="portfolio-text">
+          <h4>Corporate Brand Film</h4>
+          <p>Professional storytelling for businesses</p>
+        </div>
+      </div>
+
+      <!-- Portfolio Item 2 - Short Form -->
+      <div class="portfolio-card" data-category="short">
+        <img src="https://images.unsplash.com/photo-152860926d87b43d8e4d5e5a4f8e8c94e3?w=800&h=500&fit=crop" alt="Short Form Video" class="portfolio-img" loading="lazy">
+        <div class="portfolio-overlay"></div>
+        <div class="portfolio-text">
+          <h4>Social Media Reels</h4>
+          <p>Engaging short-form content</p>
+        </div>
+      </div>
+
+      <!-- Portfolio Item 3 - Event -->
+      <div class="portfolio-card" data-category="event">
+        <img src="https://images.unsplash.com/photo-1511895982168-ce0f4f066227?w=800&h=500&fit=crop" alt="Event Highlights" class="portfolio-img" loading="lazy">
+        <div class="portfolio-overlay"></div>
+        <div class="portfolio-text">
+          <h4>Event Highlights</h4>
+          <p>Make every moment count</p>
+        </div>
+      </div>
+
+      <!-- Portfolio Item 4 - YouTube -->
+      <div class="portfolio-card" data-category="youtube">
+        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=500&fit=crop" alt="YouTube Content" class="portfolio-img" loading="lazy">
+        <div class="portfolio-overlay"></div>
+        <div class="portfolio-text">
+          <h4>YouTube Content</h4>
+          <p>Build your audience</p>
+        </div>
+      </div>
+
+      <!-- Portfolio Item 5 - Corporate -->
+      <div class="portfolio-card" data-category="corporate">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=500&fit=crop" alt="Brand Video" class="portfolio-img" loading="lazy">
+        <div class="portfolio-overlay"></div>
+        <div class="portfolio-text">
+          <h4>Brand Storytelling</h4>
+          <p>Capturing your brand essence</p>
+        </div>
+      </div>
+
+      <!-- Portfolio Item 6 - Short Form -->
+      <div class="portfolio-card" data-category="short">
+        <img src="https://images.unsplash.com/photo-1531291591804-6a18610f827d?w=800&h=500&fit=crop" alt="Content Reel" class="portfolio-img" loading="lazy">
+        <div class="portfolio-overlay"></div>
+        <div class="portfolio-text">
+          <h4>Content Marketing Video</h4>
+          <p>Drive engagement and clicks</p>
+        </div>
+      </div>
+
+      <!-- Portfolio Item 7 - Event -->
+      <div class="portfolio-card" data-category="event">
+        <img src="https://images.unsplash.com/photo-1526403229699-424726a52c30?w=800&h=500&fit=crop" alt="Wedding Highlights" class="portfolio-img" loading="lazy">
+        <div class="portfolio-overlay"></div>
+        <div class="portfolio-text">
+          <h4>Wedding Highlights</h4>
+          <p>Cherished memories</p>
+        </div>
+      </div>
+
+      <!-- Portfolio Item 8 - YouTube -->
+      <div class="portfolio-card" data-category="youtube">
+        <img src="https://images.unsplash.com/photo-1613479511106-59c5253687c0?w=800&h=500&fit=crop" alt="Creator Content" class="portfolio-img" loading="lazy">
+        <div class="portfolio-overlay"></div>
+        <div class="portfolio-text">
+          <h4>Creator Channel Series</h4>
+          <p>Content strategy & execution</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Creative Toolkit Section -->
+  <section class="toolkit" id="toolkit">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2 style="text-align: center; margin-bottom: 80px;">CREATIVE TOOLKIT</h2>
+      <div class="toolkit-grid">
+        <div class="toolkit-item">
+          <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent-orange), var(--accent-amber)); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; border-radius: 6px;">
+            <svg width="20" height="20" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M2 6h4v14H2V6zm3.5 3.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5t1.5-.67 1.5-.67.67-1.5.67-1.5-.67-1.5zm7.5 0c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5t1.5-.67 1.5-.67.67-1.5.67-1.5-.67-1.5zm7.5 0c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5t1.5-.67 1.5-.67.67-1.5.67-1.5-.67-1.5zm7.5 0c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5t1.5-.67 1.5-.67.67-1.5.67-1.5-.67-1.5zm-9.5 7.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5t1.5-.67 1.5-.67.67-1.5.67-1.5zm7.5 0c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5t1.5-.67 1.5-.67.67-1.5.67-1.5zm-7.5 0c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5t1.5-.67 1.5-.67.67-1.5.67-1.5zm-7.5 0c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5t1.5-.67 1.5-.67.67-1.5.67-1.5zm7.5 5.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5t1.5-.67 1.5-.67.67-1.5.67-1.5zm-7.5 5.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5t1.5-.67 1.5-.67.67-1.5.67-1.5zm5.5 7.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5t-1.5-.67-1.5-.67-.67-1.5zm-7.5 5.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5t1.5-.67 1.5-.67.67-1.5.67-1.5zm8 5.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5t1.5-.67 1.5-.67.67-1.5.67-1.5zm-8 5.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5t1.5-.67 1.5-.67.67-1.5.67-1.5z"/></svg>
+          </div>
+          <span>Adobe Premiere Pro</span>
+        </div>
+        <div class="toolkit-item">
+          <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--accent-amber), var(--accent-orange)); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; border-radius: 6px;">
+            <svg width="20" height="20" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M8 8l-4 4l16-8l-4 4L8 8zM3 3v2h3v18H3V3zm16 0v2H5v-2h16zm0 0v2H5v-2h16zM5 15h2v2H5v-2zm4 0h2v2h5v-2h-2zm4 0h2v2h7v-2h-2zm-9 5h2v2H5v-2h2zm4 0h2v2h7V5h-2zm0-5h2V5h7v2H5zm5-8h2v2h7V5h-2z"/></svg>
+          </div>
+          <span>Adobe After Effects</span>
+        </div>
+        <div class="toolkit-item">
+          <div style="width: 40px; height: 40px; background: var(--accent-gold); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; border-radius: 6px;">
+            <svg width="20" height="20" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7zm-3.5-9.5c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6 0c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm-1.5 5.5c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6 0c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm-5.5-.55c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6.23 1.08l-.44-.55c-.11-.13-.27-.23-.47-.28-.83-.1-1.56-.05-2.22.03-.66.08-1.29.08-1.92 0-.63-.07-.97-.23-.97-.23s-.43-.13-.52-.29c-.09-.15-.09-.39 0-.54l.38.46.88.97c.19.23.43.4.71.5.64.27 1.29.43 1.92.34.38-.07.6-.24.78-.53.21-.4.29-.8.29-1.29v-.5c0-.55.45-1 1-1s1 .45 1 1v.5c0 .38-.1.66-.31.85.1.08.22.1.33.08l.37.42c.07.08.12.16.15.25.05.17 0 33-.18.48-.08.13-.23.22-.38.28-.25.09-.52.13-.75.13-.33 0-.58-.15-.67-.38l-.3-.35c-.07-.08-.12-.18-.16-.28zM3.5 15c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6 0c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm5.5-.55c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm5.5 5.5c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm-1.5 5.5c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6 0c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm-5.5-.55c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm3.87-9.88l-.23-.08c-.08-.03-.15-.08-.21-.13-.28-.14-.53-.26-.73-.36-.45-.24-.78-.4-.97-.55-.19-.15-.35-.26-.49-.33s-.25-.18-.33-.29c-.07-.1-.07-.21 0-.32l.23.08.26.1c.12.04.25.08.35.15.4.3 1.06.57 1.51.8.46.23.76.42 1.03.62.1.06.2.1.3.12.5.47.93.85 1.22 1.24.16.23.26.5.33.82.14.55.16.97.13 1.37-.05.57-.3 1.03-.62 1.3-.32.28-.55.47-.88.55s-.6.27-.87.43c-.27.17-.53.28-.8.34l-.32.15c-.18.09-.33.16-.45.26-.23.16-.39.32-.48.5l-.16.27c-.05.09-.08.18-.08.28.01.6.24 1.11.55 1.43.31.32.59.55.87.75.82.52.95.72 1.33 1.01.84.69 1.57 1.27 2.11 1.87.84.87 1.43 1.65 2.04 2.27.83.86 1.48 1.55 2.08 1.99.86.62 1.63 1.21 2.25 1.58.62.37 1.18.68 1.66 1.03.6.43 1.14.75 1.67 1.02.6.33 1.12.56 1.61.82.5.27 1.03.44 1.58.55.66.12 1.32.18 1.96.18.56 0 1.07-.04 1.55-.13.45-.08.76-.2 1.04-.35l.33.15c.07.06.12.12.17.19.11.16.22.3.31.45.17.3.26.6.3.9zm11.38 1.02l.35.16c.14.07.26.15.36.25.21.18.35.35.44.53.13.28.18.59.18.92 0 .69-.12 1.28-.37 1.78-.25.5-.53.89-.93 1.17-.67.43-1.36.63-2.09.68-.89.05-1.76-.08-2.58-.27-.82-.19-1.57-.48-2.22-.88s-.66-1.07-.85-1.88c-.2-.81-.28-1.57-.28-2.36 0-.46.08-.89.24-1.25.2-.4.5-.7.75-.98.36-.37.62-.66.81-.88.37-.41.55-.75.6-.97.05-.22-.06-.44-.13-.63s-.29-.35-.37-.54c-.07-.18-.07-.38 0-.56.07-.17.17-.33.25-.5.06-.12.05-.24 0-.35l-.37.35c-.21.2-.39.38-.57.54-.43.34-.73.58-.96.73-.55.34-.91.53-1.25.65-.55.2-.9.28-1.17.33-.44.07-.84.03-1.19-.13-.68-.23-1.28-.56-1.69-.94s-.48-.75-.57-.98c-.1-.23-.14-.47-.14-.72 0-.4.08-.7.24-1.01.2-.37.5-.63.82-.73.4-.18.65-.33.82-.41.24-.1.45-.13.68-.13.33 0 .58.1.75.32.24.35.3 1.01.31.38l.04.03c.18.04.35.1.46.15.2.2.36.4.48.58.16.2.23.39.23.63 0 .41-.16.68-.45.79s-.57.23-.76.38l-.34.2c-.1.07-.2.13-.3.18-.2.08-.37.13-.52.15-.3.04-.51.07-.67.09-.35.03-.63.05-.87.08l-.27.3c-.12.15-.25.28-.35.36l-.2.12c-.08.06-.17.1-.25.15-.12.08-.22.15-.3.2-.15.06-.28.08-.39.08-.15 0-.28-.04-.37-.13l-.12.07c-.1.07-.2.13-.29.18-.16.07-.28.1-.39.12-.18-.07-.33-.12-.44-.23l-.15.06c-.06.05-.12.08-.17.12-.08.06-.16.1.2.15.2.12.1.2.18.16.2.28 0 .19-.06.34-.18.44l-.14.13c-.07.07-.12.16-.16.26l-.04.1c-.06.07-.1.13-.13.2.02.08.05.16.05.25 0 .17-.06.3-.18.38-.14.1-.1.15-.2.15-.21 0-.32-.1-.4-.3l-.15.07c-.08.05-.17.09-.25.12-.13.05-.23.08-.3.1-.12.03-.22.03-.3.01-.14 0-.26.06-.35.15l-.16.1c-.05.08-.09.16-.11.25.03.16.14.29.26.39.2.13.37.22.52.27.73.05.1.08.2.09.32 0 .69-.2 1.25-.58 1.65-.38.4-.8.65-1.18.77-.54.13-1.11.18-1.69.18-.81 0-1.53-.1-2.16-.28s-.91-.35-.1.53c.7.92 1.78 1.58 3.11 1.87.63.12 1.29.15 1.98.12.51 0 1.01-.03 1.48-.08.47-.05.85-.17 1.09-.34.24-.17.37-.36.43-.61.1-.44.09-.89.02-1.33s-.12-.77-.13-1.08c-.02-.36-.04-.63-.04-.81zm15.14-5.58c-.28.25-.53.53-.74.83-.3.37-.54.68-.68.95-.15.28-.3.53-.43.76-.2.3-.4.55-.5 1.02-.1.47-.17.93-.25 1.38-.1.58-.17 1.16-.25 1.69-.1.67-.22 1.31-.33 1.89-.15.74-.3 1.43-.47 2.02-.31.85-.66 1.53-1.16 1.93-.66.56-1.31.86-2.05.95-.89.13-1.8.08-2.69-.03s-1.7-.12-2.51-.27c-.82-.15-1.54-.3-2.15-.48-.88-.23-1.67-.52-2.31-.88-.78-.5-1.37-1.16-1.72-1.95-.35-.83-.23-1.7.06-2.44.3-.76.7-1.34 1.25-1.64.73-.4.97-.65 1.46-.84.75-.26 1.36-.56 1.82-.89.68-.46 1.18-.86 1.57-1.19.52-.45.87-.84.98-1.13.15-.35.18-.74.16-1.15-.02-.63-.26-1.17-.67-1.42-.55-.34-.89-.5-1.32-.68-.37-.25-.61-.54-.75-.85-.28-.55-.33-.97-.38-1.35s-.07-.73.05-1.08c.1-.34.17-.64.25-.86.14-.3.25-.55.31-.75.1-.36.08-.66.02-.89-.03-.25-.05-.48-.08-.66-.03-.18-.06-.36-.07-.54zm-7.5 5.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5.67 1.5zm-7.5 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5.67 1.5zm7.5 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5.67 1.5zm7.5 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5.67 1.5zm-9.5-7.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5zm7.5 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5zm-7.5 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5zm7.5 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5zm-7.5 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5zm7.5 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5zm-9.5-7.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5zm7.5 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5zm-7.5 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5zm7.5 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5zm-9.5 7.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5zm7.5 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5zm-7.5 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5zm7.5 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5zm-9.5 7.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5zm7.5 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5zm-7.5 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5zm7.5 0c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5t.67-1.5z"/>
+</svg>
+          </div>
+          <span>Adobe Media Encoder</span>
+        </div>
+        <div class="toolkit-item">
+          <div style="width: 40px; height: 40px; background: #45ad06; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; border-radius: 6px;">
+            <svg width="20" height="20" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5S13.38 12 12 12zm6.78 5.22l-3.81 1.76.96 3.81 3.81-1.76L18.75 12l-3.52-3.05-1.88.88-3.81 1.76L12 5.28l-1.95.91-3.81-1.76.96-3.81L5.25 12l3.52 3.05.96 3.81L1.44 5.22l3.81 1.76L5.25 18.75l3.05-3.52.88-1.88L12 24zM7 10h2v2H7v-2zm4 4h2v2h5v-2h-2v-2h-5v2H7zm4-9h2v2h7V5h-2zm0 4h2v2h7v-2H5zm5 10h2v2h7v-2h-2zm-9-5h2v2h5v-2h-2v-2zm4 4h2v2h7v-2H5zm4-9h2v2h7V5h-2z"/></svg>
+          </div>
+          <span>CapCut Pro</span>
+        </div>
+        <div class="toolkit-item">
+          <div style="width: 40px; height: 40px; background: #1a73e8; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; border-radius: 6px;">
+            <svg width="20" height="20" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v10zm0-7h-2V5h2v7zm11-11L12 5 5 12h2v13h10v-2h-5.58l3.04 3.8L27 12l-5.06-6.35L13.78 1.53L12 5z"/></svg>
+          </div>
+          <span>Canva</span>
+        </div>
+        <div class="toolkit-item">
+          <div style="width: 40px; height: 40px; background: #ff6b35; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; border-radius: 6px;">
+            <svg width="20" height="20" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7zm-3.5-9.5c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6 0c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm-1.5 5.5c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6 0c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm-5.5-.55c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6.23 1.08l-.44-.55c-.11-.13-.27-.23-.47-.28-.83-.1-1.56-.05-2.22.03-.66.08-1.29.08-1.92 0-.63-.07-.97-.23-.97-.23s-.43-.13-.52-.29c-.09-.15-.09-.39 0-.54l.38.46.88.97c.19.23.43.4.71.5.64.27 1.29.43 1.92.34.38-.07.6-.24.78-.53.21-.4.29-.8.29-1.29v-.5c0-.55.45-1 1-1s1 .45 1 1v.5c0 .38-.1.66-.31.85.1.08.22.1.33.08l.37.42c.07.08.12.16.15.25.05.17 0 33-.18.48-.08.13-.23.22-.38.28-.25.09-.52.13-.75.13-.33 0-.58-.15-.67-.38l-.3-.35c-.07-.08-.12-.18-.16-.28zM3.5 15c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6 0c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm5.5-.55c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm-5.5-.55c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6 0c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm-5.5-.55c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6.23 1.08l-.44-.55c-.11-.13-.27-.23-.47-.28-.83-.1-1.56-.05-2.22.03-.66.08-1.29.08-1.92 0-.63-.07-.97-.23-.97-.23s-.43-.13-.52-.29c-.09-.15-.09-.39 0-.54l.38.46.88.97c.19.23.43.4.71.5.64.27 1.29.43 1.92.34.38-.07.6-.24.78-.53.21-.4.29-.8.29-1.29v-.5c0-.55.45-1 1-1s1 .45 1 1v.5c0 .38-.1.66-.31.85.1.08.22.1.33.08l.37.42c.07.08.12.16.15.25.05.17 0 33-.18.48-.08.13-.23.22-.38.28-.25.09-.52.13-.75.13-.33 0-.58-.15-.67-.38l-.3-.35c-.07-.08-.12-.18-.16-.28zM3.5 15c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6 0c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm5.5-.55c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm-5.5-.55c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6 0c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm-5.5-.55c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6 0c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm-5.5-.55c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6 0c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm-5.5-.55c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6 0c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm-5.5-.55c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6 0c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm-5.5-.55c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm6 0c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1zm-5.5-.55c-.55 0-1-.2-1-1v1c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v1c0 .55.45 1 1 1z"/>
+</svg>
+          </div>
+          <span>AI Creative Tools</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Work With Me Section -->
+  <section class="why" id="why">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2 style="text-align: center; margin-bottom: 80px;">WHY WORK WITH ME</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <div style="width: 56px; height: 56px; background: linear-gradient(135deg, var(--accent-orange), var(--accent-amber)); margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+            <svg width="28" height="28" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14c-1.66 0-3.03-1.34-3.03-3s1.37-3 3.03-3 3.03 1.34 3.03 3-1.37 3-3.03 3zm1.72-5.95l-.07-.07-1.35 1.35.78 1.76.06.06A9.96 9.96 0 0 1 14 18h.08c.51 0 1 .31 1.18.82l.06.66c.1 .75.08 1.58-.07 2.16-.15.58-.5 1.05-.92 1.26-.27.16-.47.22-.68.22-.25 0-.52-.1-.67-.28l-.06-.66c-.1-.23-.45-.82-.78-1.2-.33-.38-.48-.88-.58-1.33a11.95 11.95 0 0 0-1.48-2.12l-.07-.06c-.07-.06-.12-.12-.17-.18l-1.08-1.08.79-1.76c.52-.95.09-1.96-.58-2.36-.68-.4-1.29-.66-1.88-.78-.58-.12-1.07-.08-1.43.15l-.07.07A7.97 7.97 0 0 1 9 14c0-.55-.31-1.06-.82-1.48l-.66-.07c-.51-.05-.96-.17-1.35-.33-.38-.16-.68-.37-.92-.63-.25-.27-.37-.57-.37-.93s.1-.66.37-.93c.26-.26.58-.48.92-.63.56-.54 1.28-.7 2.09-.7 1.37 0 2.43.48 3.08 1.32.44.63.66 1.36.63 2.23s-.1 1.08-.31 1.55z"/></svg>
+          </div>
+          <h3>Quality Meets Affordability</h3>
+          <p>Professional video editing at accessible rates without compromising on quality or creative vision.</p>
+        </div>
+
+        <div class="why-card">
+          <div style="width: 56px; height: 56px; background: linear-gradient(135deg, var(--accent-amber), var(--accent-orange)); margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+            <svg width="28" height="28" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14c-1.66 0-3.03-1.34-3.03-3s1.37-3 3.03-3 3.03 1.34 3.03 3-1.37 3-3.03 3zm1.72-5.95l-.07-.07-1.35 1.35.78 1.76.06.06A9.96 9.96 0 0 1 14 18h.08c.51 0 1 .31 1.18.82l.06.66c.1 .75.08 1.58-.07 2.16-.15.58-.5 1.05-.92 1.26-.27.16-.47.22-.68.22-.25 0-.52-.1-.67-.28l-.06-.66c-.1-.23-.45-.82-.78-1.2-.33-.38-.48-.88-.58-1.33a11.95 11.95 0 0 0-1.48-2.12l-.07-.06c-.07-.06-.12-.12-.17-.18l-1.08-1.08.79-1.76c.52-.95.09-1.96-.58-2.36-.68-.4-1.29-.66-1.88-.78-.58-.12-1.07-.08-1.43.15l-.07.07A7.97 7.97 0 0 1 9 14c0-.55-.31-1.06-.82-1.48l-.66-.07c-.51-.05-.96-.17-1.35-.33-.38-.16-.68-.37-.92-.63-.25-.27-.37-.57-.37-.93s.1-.66.37-.93c.26-.26.58-.48.92-.63.56-.54 1.28-.7 2.09-.7 1.37 0 2.43.48 3.08 1.32.44.63.66 1.36.63 2.23s-.1 1.08-.31 1.55z"/></svg>
+          </div>
+          <h3>Flexible Packages</h3>
+          <p>Customized editing packages tailored to your project scope, timeline, and budget requirements.</p>
+        </div>
+
+        <div class="why-card">
+          <div style="width: 56px; height: 56px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange)); margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+            <svg width="28" height="28" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14c-1.66 0-3.03-1.34-3.03-3s1.37-3 3.03-3 3.03 1.34 3.03 3-1.37 3-3.03 3zm1.72-5.95l-.07-.07-1.35 1.35.78 1.76.06.06A9.96 9.96 0 0 1 14 18h.08c.51 0 1 .31 1.18.82l.06.66c.1 .75.08 1.58-.07 2.16-.15.58-.5 1.05-.92 1.26-.27.16-.47.22-.68.22-.25 0-.52-.1-.67-.28l-.06-.66c-.1-.23-.45-.82-.78-1.2-.33-.38-.48-.88-.58-1.33a11.95 11.95 0 0 0-1.48-2.12l-.07-.06c-.07-.06-.12-.12-.17-.18l-1.08-1.08.79-1.76c.52-.95.09-1.96-.58-2.36-.68-.4-1.29-.66-1.88-.78-.58-.12-1.07-.08-1.43.15l-.07.07A7.97 7.97 0 0 1 9 14c0-.55-.31-1.06-.82-1.48l-.66-.07c-.51-.05-.96-.17-1.35-.33-.38-.16-.68-.37-.92-.63-.25-.27-.37-.57-.37-.93s.1-.66.37-.93c.26-.26.58-.48.92-.63.56-.54 1.28-.7 2.09-.7 1.37 0 2.43.48 3.08 1.32.44.63.66 1.36.63 2.23s-.1 1.08-.31 1.55z"/></svg>
+          </div>
+          <h3>Responsive Communication</h3>
+          <p>Clear, timely updates throughout every project. I'm always available and responsive to your needs.</p>
+        </div>
+
+        <div class="why-card">
+          <div style="width: 56px; height: 56px; background: #e83e8c; margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+            <svg width="28" height="28" style="color: var(--bg);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5S13.38 12 12 12zm6.78 5.22l-3.81 1.76.96 3.81 3.81-1.76L18.75 12l-3.52-3.05-1.88.88-3.81 1.76L12 5.28l-1.95.91-3.81-1.76.96-3.81L5.25 12l3.52 3.05.96 3.81L1.44 5.22l3.81 1.76L5.25 18.75l3.05-3.52.88-1.88L12 24zM7 10h2v2H7v-2zm4 4h2v2h5v-2h-2v-2h-5v2H7zm4-9h2v2h7V5h-2zm0 4h2v2h7v-2H5zm5 10h2v2h7v-2h-2zm-9-5h2v2h5v-2h-2v-2zm4 4h2v2h7v-2H5zm4-9h2v2h7V5h-2z"/></svg>
+          </div>
+          <h3>Revision Support</h3>
+          <p>I offer revision support to ensure the final edit exceeds your expectations and perfectly captures your vision.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow Section -->
+  <section class="workflow" id="workflow">
+    <div class="workflow-header">
+      <h2>OUR WORKFLOW</h2>
+    </div>
+    <div class="workflow-track">
+      <div class="workflow-steps">
+        <div class="workflow-step">
+          <span class="number">01</span>
+          <h3>DISCUSS</h3>
+          <p>We start with a conversation about your vision, goals, and project requirements. No obligation, just understanding.</p>
+        </div>
+        <div class="workflow-step">
+          <span class="number">02</span>
+          <h3>PLAN</h3>
+          <p>I create a detailed plan covering scope, timeline, deliverables, and style references to ensure we're aligned.</p>
+        </div>
+        <div class="workflow-step">
+          <span class="number">03</span>
+          <h3>CREATE</h3>
+          <p>My team and I bring your vision to life through professional editing, motion graphics, and post-production.</p>
+        </div>
+        <div class="workflow-step">
+          <span class="number">04</span>
+          <h3>DELIVER</h3>
+          <p>Final polished edit delivered in your preferred format, ready for any platform, with ongoing support if needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 120px 64px; position: relative; overflow: hidden;">
+      <div style="position: absolute; top: 0; right: 0; width: 600px; height: 600px; background: radial-gradient(circle at 30% 20%, rgba(255, 184, 77, 0.15), transparent 50%); pointer-events: none;"></div>
+      <div style="position: absolute; bottom: 0; left: 0; width: 500px; height: 500px; background: radial-gradient(circle at 70% 80%, rgba(255, 107, 53, 0.1), transparent 50%); pointer-events: none;"></div>
+
+      <div style="position: relative; z-index: 1;">
+        <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(48px, 10vw, 80px); color: var(--fg); line-height: 1.1;">
+          LET'S CREATE
+          <span style="color: var(--accent-orange);">SOMETHING</span><br>
+          UNFORGETTABLE.
+        </h2>
+
+        <p style="color: var(--muted); font-size: 18px; margin: 32px 0;">
+          Ready to bring your story to life? Get in touch and let's discuss your project.
         </p>
 
-        <div class="about-quote">
-          "I don't just edit videos. I help stories find their visual voice."
+        <div style="display: flex; gap: 32px; flex-wrap: wrap; margin-top: 64px; align-items: center;">
+          <div style="flex: 1; min-width: 280px;">
+            <p style="color: var(--muted); font-size: 14px; margin-bottom: 16px; display: flex; align-items: center;">
+              <svg width="16" height="16" style="color: var(--accent-orange); margin-right: 8px; margin-top: 2px;" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H7.83l5.59 5.59L2 12l7.15 7.15L20 4zM2 6l-1.41 1.41L12 7.83l8.58 8.58z"/></svg>
+              jashux404@gmail.com
+            </p>
+            <button class="btn btn-primary" style="width: 100%; padding: 16px; font-size: 14px; font-weight: 600;">
+              WORK WITH ME
+            </button>
+          </div>
+
+          <div style="flex: 0 0 200px; text-align: center;">
+            <button class="btn btn-secondary" style="width: 100%; padding: 16px; font-size: 13px;">
+              COPY EMAIL
+            </button>
+          </div>
         </div>
       </div>
-
-      <div class="about-details">
-        <div class="about-row"><span>NAME</span><strong>Jaswanth</strong></div>
-        <div class="about-row"><span>PRIMARY ROLE</span><strong>Video Editor</strong></div>
-        <div class="about-row"><span>CREATIVE FIELD</span><strong>Motion Design</strong></div>
-        <div class="about-row"><span>ADDITIONAL SERVICE</span><strong>Web Design</strong></div>
-        <div class="about-row"><span>EDITING STYLE</span><strong>Cinematic & Creative</strong></div>
-        <div class="about-row"><span>APPROACH</span><strong>Quality & Affordability</strong></div>
-      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- SERVICES -->
-<section class="section" id="services">
-  <div class="container reveal">
-    <div class="section-head">
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
       <div>
-        <div class="eyebrow mono">02 / WHAT I OFFER</div>
-        <h2>CREATIVE<br>SERVICES.</h2>
+        <div class="footer-brand">JAS<span class="orange">.</span></div>
+        <p style="color: var(--muted); font-size: 14px; margin-top: 16px;">
+          Video Editing & Creative Studio
+        </p>
       </div>
-      <p>From the first cut to the final delivery, creative solutions for individuals, creators and businesses.</p>
-    </div>
 
-    <div class="services-grid">
-
-      <article class="service-card">
-        <div class="service-top"><span class="service-number">01 / VIDEO</span><span class="service-icon">🎬</span></div>
-        <h3>Video & Post-Production</h3>
-        <p>Turn your raw footage into polished, engaging videos with professional editing and storytelling.</p>
-        <ul>
-          <li>Cinematic video editing</li>
-          <li>Reels, Shorts & YouTube videos</li>
-          <li>Pre-wedding & wedding highlights</li>
-          <li>Functions & event aftermovies</li>
-          <li>Promotional & brand videos</li>
-          <li>Instagram trend edits</li>
-        </ul>
-      </article>
-
-      <article class="service-card">
-        <div class="service-top"><span class="service-number">02 / MOTION</span><span class="service-icon">✳</span></div>
-        <h3>Motion & Animation</h3>
-        <p>Bring your brand and ideas to life through movement, typography and visual effects.</p>
-        <ul>
-          <li>Logo animation</li>
-          <li>Intro & outro animation</li>
-          <li>Animated text & typography</li>
-          <li>Social media motion graphics</li>
-          <li>AI-assisted animation</li>
-          <li>3D animation experiments</li>
-        </ul>
-      </article>
-
-      <article class="service-card">
-        <div class="service-top"><span class="service-number">03 / WEB</span><span class="service-icon">⌘</span></div>
-        <h3>Web & Digital Design</h3>
-        <p>Modern digital experiences for creators and businesses through thoughtfully designed websites.</p>
-        <ul>
-          <li>Personal portfolio websites</li>
-          <li>Landing pages</li>
-          <li>Basic UI design</li>
-          <li>Creator websites</li>
-          <li>Cafe & hotel business websites</li>
-          <li>AI-assisted design workflows</li>
-        </ul>
-        <p style="margin-top:17px;color:var(--accent);font-size:10px">WEB DESIGN IS CREATED USING AI-ASSISTED WORKFLOWS.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-top"><span class="service-number">04 / BRANDING</span><span class="service-icon">◈</span></div>
-        <h3>Branding & Visual Identity</h3>
-        <p>Build a consistent visual identity that helps your brand stand out.</p>
-        <ul>
-          <li>Logo design</li>
-          <li>YouTube thumbnails</li>
-          <li>Social media post designs</li>
-          <li>Brand visual assets</li>
-          <li>Promotional graphics</li>
-        </ul>
-      </article>
-
-      <article class="service-card">
-        <div class="service-top"><span class="service-number">05 / INVITATIONS</span><span class="service-icon">✉</span></div>
-        <h3>Invitations & Creative Designs</h3>
-        <p>Make your special occasions memorable with custom digital creative designs.</p>
-        <ul>
-          <li>Wedding invitation videos</li>
-          <li>Marriage invitation designs</li>
-          <li>Function & event invitation videos</li>
-          <li>Digital e-invitations</li>
-        </ul>
-      </article>
-
-      <article class="service-card">
-        <div class="service-top"><span class="service-number">06 / ENHANCEMENT</span><span class="service-icon">✧</span></div>
-        <h3>Content Enhancement</h3>
-        <p>Improve the overall look, feel and quality of your video content.</p>
-        <ul>
-          <li>Colour grading & correction</li>
-          <li>Video enhancement & cleanup</li>
-          <li>Music sync & sound design</li>
-          <li>Subtitle & caption styling</li>
-          <li>Visual effects & transitions</li>
-        </ul>
-      </article>
-
-      <article class="service-card">
-        <div class="service-top"><span class="service-number">07 / CREATOR</span><span class="service-icon">◎</span></div>
-        <h3>Creator & Business Support</h3>
-        <p>Creative support for creators, small businesses and growing brands.</p>
-        <ul>
-          <li>Content editing for creators</li>
-          <li>Brand content editing</li>
-          <li>Social media-ready formats</li>
-          <li>Platform-optimised exports</li>
-        </ul>
-      </article>
-
-      <article class="service-card">
-        <div class="service-top"><span class="service-number">08 / DELIVERY</span><span class="service-icon">↗</span></div>
-        <h3>Technical & Delivery</h3>
-        <p>Reliable exports and organised delivery for your creative projects.</p>
-        <ul>
-          <li>Reels, YouTube & TV formats</li>
-          <li>High-resolution rendering</li>
-          <li>Project re-edits & revisions</li>
-          <li>Archive & backup delivery</li>
-        </ul>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- PORTFOLIO -->
-<section class="section" id="work">
-  <div class="container reveal">
-    <div class="section-head">
       <div>
-        <div class="eyebrow mono">03 / SELECTED CREATIVE WORK</div>
-        <h2>MY VIDEO<br>PORTFOLIO.</h2>
-      </div>
-      <p>Diverse styles, one standard: attention to detail and visual storytelling.</p>
-    </div>
-
-    <div class="portfolio-grid">
-      <article class="work-card">
-        <div class="work-image"><strong>CINEMA.</strong></div>
-        <div class="work-info">
-          <div class="mono">01 / CORPORATE PROMOS</div>
-          <h3>Corporate & Brand Films</h3>
-          <p>Polished promotional videos designed to elevate a business and communicate its identity.</p>
-          <div class="work-tags"><span class="tag">Promotional</span><span class="tag">Colour Grading</span></div>
-        </div>
-      </article>
-
-      <article class="work-card">
-        <div class="work-image"><strong>REELS.</strong></div>
-        <div class="work-info">
-          <div class="mono">02 / SOCIAL MEDIA</div>
-          <h3>Short-Form Content</h3>
-          <p>Eye-catching Reels and Shorts with engaging pacing, captions and dynamic transitions.</p>
-          <div class="work-tags"><span class="tag">Instagram</span><span class="tag">Shorts</span></div>
-        </div>
-      </article>
-
-      <article class="work-card">
-        <div class="work-image"><strong>MOMENTS.</strong></div>
-        <div class="work-info">
-          <div class="mono">03 / EVENTS</div>
-          <h3>Event Highlights</h3>
-          <p>Emotional visual storytelling that captures the atmosphere and important moments of an event.</p>
-          <div class="work-tags"><span class="tag">Events</span><span class="tag">Storytelling</span></div>
-        </div>
-      </article>
-
-      <article class="work-card">
-        <div class="work-image"><strong>STORIES.</strong></div>
-        <div class="work-info">
-          <div class="mono">04 / YOUTUBE</div>
-          <h3>YouTube Content</h3>
-          <p>Dynamic edits that maintain attention through clean cuts, audio, captions and visual effects.</p>
-          <div class="work-tags"><span class="tag">YouTube</span><span class="tag">Motion Graphics</span></div>
-        </div>
-      </article>
-    </div>
-
-    <div class="instagram-callout">
-      <div>
-        <div class="mono">MORE OF MY CREATIVE WORK</div>
-        <h3 style="margin-top:10px;font-size:20px">Explore my Instagram portfolio.</h3>
-        <p>Visit my Instagram page to see my editing experiments and latest work.</p>
-      </div>
-      <a class="btn" href="https://www.instagram.com/cinemaxx_404/" target="_blank" rel="noopener">VISIT INSTAGRAM ↗</a>
-    </div>
-    <p class="mono" style="margin-top:18px">PROJECT CATEGORIES ABOVE ARE SHOWCASES. REPLACE THE PLACEHOLDERS WITH ACTUAL VIDEO PREVIEWS.</p>
-  </div>
-</section>
-
-<!-- SOFTWARE -->
-<section class="section" id="software">
-  <div class="container reveal">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow mono">04 / CREATIVE TOOLKIT</div>
-        <h2>TOOLS OF<br>THE TRADE.</h2>
-      </div>
-      <p>Different projects need different creative workflows. Here are the tools in my editing toolkit.</p>
-    </div>
-
-    <div class="software-grid">
-      <div class="software-card">
-        <div class="mono">01 / EVERYDAY CREATIVE WORK</div>
-        <h3>Standard Projects</h3>
-        <p>For everyday editing, social media content and creative design tasks.</p>
-        <div class="software-list">
-          <span>CapCut Pro</span>
-          <span>Adobe Premiere Pro</span>
-          <span>Canva</span>
-          <span>AI Creative Tools</span>
-        </div>
-      </div>
-
-      <div class="software-card featured">
-        <div class="mono">02 / ADVANCED POST-PRODUCTION</div>
-        <h3>Advanced Projects</h3>
-        <p>For more complex editing, motion design and detailed post-production workflows.</p>
-        <div class="software-list">
-          <span>Adobe Premiere Pro</span>
-          <span>Adobe After Effects</span>
-          <span>Adobe Media Encoder</span>
-          <span>CapCut Pro</span>
-          <span>AI Creative Tools</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WHY CHOOSE -->
-<section class="section" id="why">
-  <div class="container reveal">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow mono">05 / THE DIFFERENCE</div>
-        <h2>WHY WORK<br>WITH ME?</h2>
-      </div>
-      <p>Professional creative work should be accessible, collaborative and transparent.</p>
-    </div>
-
-    <div class="why-grid">
-      <article class="why-card">
-        <div class="number">01 / VALUE</div>
-        <h3>Quality Meets Affordability</h3>
-        <p>Get thoughtful editing and creative solutions at budget-conscious prices tailored to your project.</p>
-      </article>
-
-      <article class="why-card">
-        <div class="number">02 / FLEXIBILITY</div>
-        <h3>Flexible Packages</h3>
-        <p>Choose the level of editing and post-production that suits your content, goals and budget.</p>
-      </article>
-
-      <article class="why-card">
-        <div class="number">03 / COMMUNICATION</div>
-        <h3>Responsive Communication</h3>
-        <p>Clear project discussions, progress updates and a collaborative approach throughout the process.</p>
-      </article>
-
-      <article class="why-card">
-        <div class="number">04 / QUALITY</div>
-        <h3>Revision Support</h3>
-        <p>Reasonable revisions within the agreed project scope to help bring the final result closer to your vision.</p>
-      </article>
-    </div>
-
-    <div class="special-note">
-      <strong>FIRST-TIME CLIENT OFFER:</strong> Get your first eligible video editing project completely free.
-      Mention this website when contacting me to discuss the offer and project scope.
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section class="section" id="process">
-  <div class="container reveal">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow mono">06 / HOW IT WORKS</div>
-        <h2>FROM RAW<br>TO REMARKABLE.</h2>
-      </div>
-      <p>A simple, transparent workflow from the first conversation to the final delivery.</p>
-    </div>
-
-    <div class="process-grid">
-      <article class="process-card">
-        <div class="number">01 / DISCUSS</div>
-        <h3>Contact & Discuss</h3>
-        <p>Share your project idea, target audience, preferred style and deadline.</p>
-      </article>
-      <article class="process-card">
-        <div class="number">02 / PLAN</div>
-        <h3>Customised Quote</h3>
-        <p>Discuss the requirements, estimated timeline and transparent project pricing.</p>
-      </article>
-      <article class="process-card">
-        <div class="number">03 / CREATE</div>
-        <h3>Share Footage & Vision</h3>
-        <p>Provide your footage, references, music and other assets needed for the project.</p>
-      </article>
-      <article class="process-card">
-        <div class="number">04 / DELIVER</div>
-        <h3>Review & Perfect</h3>
-        <p>Review the draft, share feedback and receive the final agreed deliverables.</p>
-      </article>
-    </div>
-
-    <div class="check-grid">
-      <div class="check-card">
-        <h3>What You Need to Provide</h3>
-        <ul>
-          <li>Raw video footage in an agreed format</li>
-          <li>Project brief and creative goals</li>
-          <li>Music, logos and brand assets if needed</li>
-          <li>Reference videos or preferred styles</li>
-          <li>Approximate deadline requirements</li>
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Video & Post-Production</a></li>
+          <li><a href="#services">Motion & Animation</a></li>
+          <li><a href="#services">Web & Digital Design</a></li>
+          <li><a href="#services">Branding & Visual Identity</a></li>
         </ul>
       </div>
 
-      <div class="check-card">
-        <h3>What You'll Receive</h3>
-        <ul>
-          <li>Professionally edited final video</li>
-          <li>Agreed resolution and format exports</li>
-          <li>Project files upon request and agreement</li>
-          <li>Reasonable revisions within project scope</li>
-          <li>Communication throughout the process</li>
+      <div>
+        <h4>Portfolio</h4>
+        <ul class="footer-links">
+          <li><a href="#portfolio">Corporate & Brand Films</a></li>
+          <li><a href="#portfolio">Short-Form Content</a></li>
+          <li><a href="#portfolio">Event Highlights</a></li>
+          <li><a href="#portfolio">YouTube Content</a></li>
         </ul>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- CONTACT -->
-<section class="final-cta" id="contact">
-  <div class="container reveal">
-    <div class="mono">07 / LET'S CREATE SOMETHING</div>
-    <h2>HAVE A STORY?<br>LET'S MAKE IT<br>UNFORGETTABLE.</h2>
-    <p>
-      Don't let your raw footage sit unused. Whether you need a cinematic
-      edit, social media content, motion graphics or a website,
-      let's discuss your next creative project.
-      Start with a free consultation and let's bring your vision to life.
-    </p>
+    <div class="footer-bottom">
+      <p>JAS - Video Editing & Creative Studio</p>
+      <a href="mailto:jashux404@gmail.com" class="footer-cta">CONTACT</a>
+    </div>
+  </footer>
 
-    <a class="btn" href="https://www.instagram.com/cinemaxx_404/" target="_blank" rel="noopener">START A CONVERSATION ↗</a>
-
-    <div class="contact-grid">
-      <div class="contact-item">
-        <span>01 / INSTAGRAM</span>
-        <h3><a href="https://www.instagram.com/cinemaxx_404/" target="_blank" rel="noopener">@cinemaxx_404 ↗</a></h3>
-      </div>
-      <div class="contact-item">
-        <span>02 / EMAIL</span>
-        <h3><a href="mailto:YOUR_EMAIL@example.com">Send an Email ↗</a></h3>
-      </div>
-      <div class="contact-item">
-        <span>03 / GITHUB</span>
-        <h3><a href="https://github.com/jashujaswanth90-cyber" target="_blank" rel="noopener">Creative Projects ↗</a></h3>
-      </div>
-      <div class="contact-item">
-        <span>04 / AVAILABILITY</span>
-        <h3>Discuss Your Project</h3>
-      </div>
+  <!-- Email Modal -->
+  <div class="email-modal" id="emailModal">
+    <button class="close-modal" aria-label="Close modal" onclick="closeEmailModal()">&times;</button>
+    <div class="email-content">
+      <h3>Send a Message</h3>
+      <p>Fill out the form below to get in touch with Jaswanth directly.</p>
+      <input type="email" placeholder="your@email.com" required>
+      <button class="btn btn-primary" onclick="sendEmail()">Send Message</button>
     </div>
   </div>
-</section>
 
-<footer class="container">
-  <div>© <span id="year"></span> JASWANTH. YOUR VISION, MY CRAFT.</div>
-  <div class="footer-links">
-    <a href="#home">BACK TO TOP ↑</a>
-    <a href="https://www.instagram.com/cinemaxx_404/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
-  </div>
-</footer>
+  <script>
+    // Initialize Lenis for smooth scrolling
+    let lenis;
+    function initLenis() {
+      if (typeof Lenis !== 'undefined') {
+        lenis = new Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smooth: true,
+          smoothTouch: false,
+        });
 
-<script>
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.addEventListener("click", () => {
-  const open = navLinks.classList.toggle("open");
-  menuBtn.textContent = open ? "×" : "☰";
-  menuBtn.setAttribute("aria-expanded", String(open));
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuBtn.textContent = "☰";
-    menuBtn.setAttribute("aria-expanded", "false");
-  });
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+        return true;
+      }
+      return false;
     }
-  });
-}, {threshold:0.12});
 
-document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-</script>
+    // Initialize Lenis after DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+      initLenis();
+    });
 
+    // Register GSAP ScrollTrigger
+    function initGSAP() {
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        return true;
+      }
+      return false;
+    }
+
+    // Initialize everything when DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize Lenis
+      if (typeof Lenis !== 'undefined') {
+        window.lenis = new Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smooth: true,
+          smoothTouch: false,
+        });
+
+        function raf(time) {
+          window.lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+      } else {
+        window.lenis = null;
+      }
+
+      // Register GSAP ScrollTrigger
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+      }
+
+      // Initialize cursor
+      const cursorDot = document.getElementById('cursorDot');
+      const cursorRing = document.getElementById('cursorRing');
+
+      function moveCursor(e) {
+        cursorDot.style.left = e.clientX + 'px';
+        cursorDot.style.top = e.clientY + 'px';
+        cursorRing.style.left = e.clientX + 'px';
+        cursorRing.style.top = e.clientY + 'px';
+      }
+
+      document.addEventListener('mousemove', moveCursor);
+
+    // Hover effects for links and buttons
+    const hoverElements = document.querySelectorAll('a, button, .service-card, .filter-btn, .toolkit-item, .why-card, .portfolio-card');
+
+    hoverElements.forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursorDot.classList.add('hovering');
+        cursorRing.classList.add('hovering');
+      });
+
+      el.addEventListener('mouseleave', () => {
+        cursorDot.classList.remove('hovering');
+        cursorRing.classList.remove('hovering');
+      });
+    });
+
+    // Smooth scroll for navigation links (using Lenis)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target && window.lenis) {
+          window.lenis.scrollTo(target, { offset: 0 });
+        } else if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Filter portfolio items
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Update active state
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        portfolioCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+
+          if (filter === 'all' || filter === category) {
+            card.style.display = 'block';
+            requestAnimationFrame(() => {
+              card.style.opacity = '1';
+              card.style.transform = 'translateY(0)';
+            });
+          } else {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+              card.style.display = 'none';
+            }, 300);
+          }
+        });
+      });
+    });
+
+    // Modal functionality
+    const emailModal = document.getElementById('emailModal');
+    const workWithMeBtns = document.querySelectorAll('.btn-primary[style*="width: 100%"]');
+
+    workWithMeBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        emailModal.classList.add('active');
+      });
+    });
+
+    function closeEmailModal() {
+      emailModal.classList.remove('active');
+    }
+
+    document.getElementById('emailModal').addEventListener('click', (e) => {
+      if (e.target === emailModal || e.target.classList.contains('close-modal')) {
+        closeEmailModal();
+      }
+    });
+
+    // Copy email functionality
+    const copyEmailBtn = document.querySelector('#contact .btn-secondary');
+    const emailAddress = 'jashux404@gmail.com';
+
+    copyEmailBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(emailAddress).then(() => {
+        const originalText = copyEmailBtn.textContent;
+        copyEmailBtn.textContent = 'Copied!';
+        setTimeout(() => {
+          copyEmailBtn.textContent = originalText;
+        }, 2000);
+      });
+    });
+
+    // WORK WITH ME mailto button
+    const workWithMeEmailBtn = document.querySelector('#contact .btn-primary');
+    if (workWithMeEmailBtn) {
+      workWithMeEmailBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const mailtoLink = 'mailto:jashux404@gmail.com?subject=Inquiry%20from%20Portfolio%20Website&body=Hello%20Jaswanth%2C%0A%0AI%E2%80%99m%20interested%20in%20your%20video%20editing%20services.%20Let%E2%80%99s%20discuss%20my%20project.%0A%0ALooking%20forward%20to%20hearing%20from%20you!';
+        window.open(mailtoLink, '_blank');
+      });
+    }
+
+    // Copy email footer button
+    const footerCopyBtn = document.querySelector('.footer-bottom .btn-secondary');
+    if (footerCopyBtn) {
+      footerCopyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(emailAddress).then(() => {
+          const originalText = footerCopyBtn.textContent;
+          footerCopyBtn.textContent = 'Copied!';
+          setTimeout(() => {
+            footerCopyBtn.textContent = originalText;
+          }, 2000);
+        });
+      });
+    }
+
+    // Send email (open mailto)
+    function sendEmail() {
+      const email = document.querySelector('#emailModal input').value;
+      if (email) {
+        const mailtoLink = `mailto:jashux404@gmail.com?subject=Inquiry from Portfolio&body=Hello Jaswanth,${encodeURIComponent('%0A%0A')}I'm interested in your services...`;
+        window.open(mailtoLink, '_blank');
+        closeEmailModal();
+      }
+    }
+
+    // GSAP ScrollTrigger Animations
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      // Hero entrance animation
+      gsap.from('.hero-brand', {
+        y: 60,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out',
+        delay: 0.2
+      });
+
+      gsap.from('.headline .line1', {
+        y: 80,
+        opacity: 0,
+        duration: 1.4,
+        ease: 'power3.out',
+        delay: 0.4
+      });
+
+      gsap.from('.headline .line2', {
+        y: 80,
+        opacity: 0,
+        duration: 1.4,
+        ease: 'power3.out',
+        delay: 0.6
+      });
+
+      gsap.from('.subtitle', {
+        y: 40,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+        delay: 0.8
+      });
+
+      gsap.from('.divider', {
+        scaleX: 0,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out',
+        delay: 1
+      });
+
+      gsap.from('.hero .btn', {
+        y: 40,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+        delay: 1.2,
+        stagger: 0.15
+      });
+
+      // About section animations
+      gsap.from('.about-content h2', {
+        scrollTrigger: {
+          trigger: '.about-content h2',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out'
+      });
+
+      gsap.from('.about-content p', {
+        scrollTrigger: {
+          trigger: '.about-content p',
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        stagger: 0.15
+      });
+
+      gsap.from('.about-content .divider', {
+        scrollTrigger: {
+          trigger: '.about-content .divider',
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        },
+        scaleX: 0,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+        delay: 0.3
+      });
+
+      gsap.from('.about-visual .profile-circle', {
+        scrollTrigger: {
+          trigger: '.about-visual',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        scale: 0.8,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'elastic.out(1, 0.5)',
+        delay: 0.2
+      });
+
+      gsap.from('.about-visual p', {
+        scrollTrigger: {
+          trigger: '.about-visual p',
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        delay: 0.4
+      });
+
+      // Services section animations
+      gsap.from('.services h2', {
+        scrollTrigger: {
+          trigger: '.services h2',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out'
+      });
+
+      gsap.from('.service-card', {
+        scrollTrigger: {
+          trigger: '.services-grid',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 60,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        stagger: 0.1
+      });
+
+      // Portfolio section animations
+      gsap.from('.portfolio-header h2', {
+        scrollTrigger: {
+          trigger: '.portfolio-header h2',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out'
+      });
+
+      gsap.from('.filter-btn', {
+        scrollTrigger: {
+          trigger: '.portfolio-filters',
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 30,
+        opacity: 0,
+        duration: 0.6,
+        ease: 'power3.out',
+        stagger: 0.08
+      });
+
+      gsap.from('.portfolio-card', {
+        scrollTrigger: {
+          trigger: '.portfolio-gallery',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 60,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        stagger: 0.12
+      });
+
+      // Workflow section animations
+      gsap.from('.workflow-header h2', {
+        scrollTrigger: {
+          trigger: '.workflow-header h2',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out'
+      });
+
+      // Workflow timeline line draw
+      gsap.to('.workflow-track::before', {
+        scrollTrigger: {
+          trigger: '.workflow-track',
+          start: 'top 70%',
+          end: 'bottom 30%',
+          scrub: 1
+        },
+        scaleX: 1,
+        ease: 'none'
+      });
+
+      gsap.from('.workflow-step', {
+        scrollTrigger: {
+          trigger: '.workflow-steps',
+          start: 'top 75%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 60,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        stagger: 0.15
+      });
+
+      gsap.from('.workflow-step .number', {
+        scrollTrigger: {
+          trigger: '.workflow-step',
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        },
+        scale: 0,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'elastic.out(1, 0.5)',
+        stagger: 0.15
+      });
+
+      // Creative Toolkit animations
+      gsap.from('.toolkit h2', {
+        scrollTrigger: {
+          trigger: '.toolkit h2',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out'
+      });
+
+      gsap.from('.toolkit-item', {
+        scrollTrigger: {
+          trigger: '.toolkit-grid',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.6,
+        ease: 'power3.out',
+        stagger: 0.08
+      });
+
+      // Why Work With Me animations
+      gsap.from('.why h2', {
+        scrollTrigger: {
+          trigger: '.why h2',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out'
+      });
+
+      gsap.from('.why-card', {
+        scrollTrigger: {
+          trigger: '.why-grid',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        stagger: 0.1
+      });
+
+      // Contact section animations
+      gsap.from('.contact h2', {
+        scrollTrigger: {
+          trigger: '.contact h2',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out'
+      });
+
+      gsap.from('.contact p', {
+        scrollTrigger: {
+          trigger: '.contact p',
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out'
+      });
+
+      gsap.from('.contact .btn', {
+        scrollTrigger: {
+          trigger: '.contact .btn',
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        stagger: 0.15
+      });
+
+      // Footer animations
+      gsap.from('.footer-brand', {
+        scrollTrigger: {
+          trigger: 'footer',
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out'
+      });
+
+      gsap.from('.footer-links li', {
+        scrollTrigger: {
+          trigger: '.footer-links',
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 30,
+        opacity: 0,
+        duration: 0.6,
+        ease: 'power3.out',
+        stagger: 0.08
+      });
+
+      // Parallax effect for hero background
+      gsap.to('.hero-bg', {
+        yPercent: 30,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+
+      // Floating elements parallax
+      gsap.to('.float-1', {
+        yPercent: 20,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1
+        }
+      });
+
+      gsap.to('.float-2', {
+        yPercent: -15,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1
+        }
+      });
+    }
+
+    // Navigation background on scroll
+    const nav = document.querySelector('nav');
+
+    function updateNav() {
+      if (window.scrollY > 50) {
+        nav.style.background = 'rgba(10, 10, 15, 0.8)';
+        nav.style.backdropFilter = 'blur(10px)';
+      } else {
+        nav.style.background = 'transparent';
+        nav.style.backdropFilter = 'none';
+      }
+    }
+
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav(); // Initial check
+  </script>
 </body>
 </html>
