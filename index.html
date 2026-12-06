@@ -4,845 +4,728 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="Jaswanth's creative developer and video editing portfolio.">
-<title>Jaswanth — Creative Developer</title>
+<meta name="theme-color" content="#090a09">
+<meta name="description" content="Jaswanth - Professional video editing, cinematic post-production, motion graphics and website design. Your vision, my craft.">
+<title>Jaswanth | Video Editing & Creative Studio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg: #090909;
-  --panel: #111111;
-  --white: #f3f1ec;
-  --muted: #92918d;
-  --line: rgba(255,255,255,.12);
-  --accent: #c3f36b;
-  --font: 'Manrope', sans-serif;
-  --mono: 'DM Mono', monospace;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: var(--font);
-  overflow-x: hidden;
-}
-
-::selection {
-  background: var(--accent);
-  color: #090909;
-}
-
-a { color: inherit; text-decoration: none; }
-
-.container {
-  width: min(1160px, 88%);
-  margin: auto;
-}
-
-.mono {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-nav {
-  height: 78px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  padding: 0 6%;
-  background: rgba(9,9,9,.88);
-  backdrop-filter: blur(18px);
-}
-
-.logo {
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -1px;
-}
-
-.logo span { color: var(--accent); }
-
-.nav-links {
-  display: flex;
-  gap: 30px;
-  align-items: center;
-}
-
-.nav-links a {
-  font-size: 12px;
-  color: #b8b7b2;
-  transition: color .3s;
-}
-
-.nav-links a:hover { color: var(--accent); }
-
-.nav-cta {
-  border: 1px solid var(--line);
-  padding: 11px 17px;
-  border-radius: 30px;
-}
-
-.menu-toggle {
-  display: none;
-  background: none;
-  border: 0;
-  color: white;
-  font-size: 25px;
-  cursor: pointer;
-}
-
-.hero {
-  min-height: 720px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  right: -100px;
-  top: 70px;
-  background: radial-gradient(circle, rgba(195,243,107,.13), transparent 68%);
-  filter: blur(25px);
-  pointer-events: none;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
-  padding: 100px 0;
-}
-
-.availability {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  border: 1px solid var(--line);
-  padding: 10px 15px;
-  border-radius: 40px;
-  margin-bottom: 38px;
-}
-
-.dot {
-  width: 7px;
-  height: 7px;
-  background: var(--accent);
-  border-radius: 50%;
-  box-shadow: 0 0 12px var(--accent);
-}
-
-.hero h1 {
-  font-size: clamp(58px, 9.5vw, 112px);
-  line-height: .99;
-  letter-spacing: -8px;
-  font-weight: 800;
-  max-width: 900px;
-}
-
-.hero h1 .outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(243,241,236,.65);
-}
-
-.hero h1 .green { color: var(--accent); }
-
-.hero-description {
-  max-width: 470px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.9;
-  margin-top: 30px;
-}
-
-.hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  margin-top: 36px;
-}
-
-.primary-btn {
-  background: var(--accent);
-  color: #101010;
-  border-radius: 4px;
-  padding: 15px 23px;
-  font-size: 12px;
-  font-weight: 800;
-  display: inline-block;
-  transition: transform .3s, background .3s;
-}
-
-.primary-btn:hover {
-  transform: translateY(-4px);
-  background: #d8ff8c;
-}
-
-.text-link {
-  color: var(--white);
-  font-size: 12px;
-  border-bottom: 1px solid #666;
-  padding-bottom: 5px;
-}
-
-.hero-index {
-  position: absolute;
-  right: 0;
-  bottom: 45px;
-  color: #555;
-}
-
-.section {
-  padding: 125px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin-bottom: 55px;
-  gap: 20px;
-}
-
-.section-heading h2 {
-  font-size: clamp(36px, 6vw, 62px);
-  letter-spacing: -3px;
-  margin-top: 12px;
-}
-
-.section-heading p {
-  max-width: 280px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  gap: 80px;
-}
-
-.about-text {
-  font-size: clamp(19px, 2.4vw, 27px);
-  line-height: 1.65;
-  color: #b8b7b2;
-}
-
-.about-text strong { color: var(--white); }
-
-.about-details {
-  border-top: 1px solid var(--line);
-}
-
-.detail {
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  font-size: 12px;
-}
-
-.detail span:first-child { color: var(--muted); }
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-
-.skill {
-  padding: 28px;
-  min-height: 165px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  transition: border-color .3s, transform .3s;
-}
-
-.skill:hover {
-  border-color: var(--accent);
-  transform: translateY(-5px);
-}
-
-.skill .number {
-  font-family: var(--mono);
-  color: var(--accent);
-  font-size: 11px;
-}
-
-.skill h3 {
-  margin-top: 25px;
-  font-size: 19px;
-}
-
-.skill p {
-  margin-top: 7px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.project-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-}
-
-.project {
-  border: 1px solid var(--line);
-  background: var(--panel);
-  overflow: hidden;
-  transition: border-color .3s, transform .3s;
-}
-
-.project:hover {
-  border-color: var(--accent);
-  transform: translateY(-5px);
-}
-
-.project-art {
-  min-height: 240px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  background: #171a15;
-}
-
-.project-art.art-two { background: #17151e; }
-.project-art.art-three { background: #151b20; }
-.project-art.art-four { background: #201817; }
-
-.art-word {
-  font-size: clamp(34px, 5vw, 65px);
-  font-weight: 800;
-  letter-spacing: -4px;
-  color: rgba(255,255,255,.85);
-  z-index: 1;
-}
-
-.art-orb {
-  position: absolute;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #e6ffb1, #759c3b 45%, #18220e);
-  filter: drop-shadow(0 0 35px rgba(195,243,107,.25));
-}
-
-.art-two .art-orb {
-  background: radial-gradient(circle at 35% 30%, #e0caff, #7350b0 50%, #21152f);
-}
-
-.art-three .art-orb {
-  background: radial-gradient(circle at 35% 30%, #c2edff, #477c9d 50%, #132431);
-}
-
-.art-four .art-orb {
-  background: radial-gradient(circle at 35% 30%, #ffc9b7, #a65e49 50%, #311c17);
-}
-
-.project-info { padding: 24px; }
-
-.project-info h3 { font-size: 19px; }
-
-.project-info p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 8px;
-  line-height: 1.8;
-}
-
-.project-tags {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 17px;
-}
-
-.project-tags span {
-  border: 1px solid var(--line);
-  padding: 6px 9px;
-  font-size: 10px;
-  color: #aaa;
-}
-
-.studio {
-  background: #c3f36b;
-  color: #111;
-  padding: 85px 8%;
-  position: relative;
-  overflow: hidden;
-}
-
-.studio .mono { color: #49532e; }
-
-.studio h2 {
-  font-size: clamp(42px, 7vw, 82px);
-  letter-spacing: -5px;
-  line-height: 1.05;
-  margin-top: 25px;
-  max-width: 800px;
-}
-
-.studio p {
-  max-width: 480px;
-  margin-top: 22px;
-  line-height: 1.9;
-  color: #424c2d;
-  font-size: 14px;
-}
-
-.studio-link {
-  display: inline-block;
-  margin-top: 28px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid #333;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.journey {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-}
-
-.journey-item {
-  border-top: 1px solid var(--line);
-  padding-top: 23px;
-}
-
-.journey-item h3 { font-size: 19px; }
-
-.journey-item p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-  margin-top: 12px;
-}
-
-.contact-section {
-  padding: 140px 0;
-}
-
-.contact-section h2 {
-  font-size: clamp(45px, 9vw, 100px);
-  letter-spacing: -7px;
-  line-height: 1;
-  margin: 22px 0;
-}
-
-.contact-section h2 span { color: var(--accent); }
-
-.contact-description {
-  color: var(--muted);
-  max-width: 430px;
-  font-size: 14px;
-  line-height: 1.9;
-  margin-bottom: 32px;
-}
-
-footer {
-  border-top: 1px solid var(--line);
-  padding: 28px 0;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity .7s ease, transform .7s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media(max-width: 750px) {
-  nav { height: 68px; }
-  .menu-toggle { display: block; }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 68px;
-    left: 0;
-    width: 100%;
-    background: #101010;
-    padding: 25px 7%;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 22px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .nav-links.open { display: flex; }
-  .hero { min-height: 620px; }
-  .hero h1 { letter-spacing: -4px; }
-  .section { padding: 85px 0; }
-  .section-heading { align-items: flex-start; flex-direction: column; }
-  .about-grid { grid-template-columns: 1fr; gap: 35px; }
-  .skills-grid { grid-template-columns: 1fr 1fr; }
-  .project-grid { grid-template-columns: 1fr; }
-  .journey { grid-template-columns: 1fr; }
-  .contact-section h2 { letter-spacing: -3px; }
-  footer { flex-direction: column; }
-}
-
-@media(max-width: 420px) {
-  .skills-grid { grid-template-columns: 1fr; }
-  .hero-actions { gap: 17px; }
+  --bg:#090a09;
+  --panel:#111311;
+  --panel2:#171a16;
+  --white:#f4f5ed;
+  --muted:#999e94;
+  --line:#292d27;
+  --accent:#c3f36b;
+  --font:'Manrope',sans-serif;
+  --mono:'DM Mono',monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{background:var(--bg);color:var(--white);font-family:var(--font);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+img{max-width:100%;display:block}
+.container{width:min(1160px,88%);margin:auto}
+.mono{font-family:var(--mono);font-size:10px;letter-spacing:1.7px;color:var(--muted)}
+.green{color:var(--accent)}
+.section{padding:110px 0;border-bottom:1px solid var(--line)}
+.eyebrow{display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:24px;height:1px;background:var(--accent)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}
+.section-head h2{font-size:clamp(38px,6vw,65px);letter-spacing:-3px;line-height:1.08;margin-top:15px}
+.section-head>p{max-width:340px;color:var(--muted);font-size:13px;line-height:1.9}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 23px;background:var(--accent);color:#11150c;font-size:11px;font-weight:800;letter-spacing:.5px;transition:.3s;border:1px solid var(--accent)}
+.btn:hover{background:transparent;color:var(--accent);transform:translateY(-3px)}
+.btn-outline{background:transparent;color:var(--white);border-color:var(--line)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.tag{display:inline-block;border:1px solid var(--line);padding:7px 11px;font-size:10px;color:#c5c9bf}
+
+/* Navigation */
+nav{height:76px;position:sticky;top:0;z-index:100;background:#090a09ed;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%}
+.logo{font-size:25px;font-weight:800;letter-spacing:-2px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:27px;align-items:center}
+.nav-links a{font-size:10px;font-weight:700;color:#b7bcb1;letter-spacing:.5px;transition:.2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{border:1px solid var(--accent);padding:11px 15px;color:var(--accent)!important}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+
+/* Hero */
+.hero{min-height:690px;position:relative;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;width:650px;height:650px;right:-150px;top:20px;background:radial-gradient(circle,#c3f36b15,transparent 68%);pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(90deg,black,transparent 85%);pointer-events:none}
+.hero-content{position:relative;z-index:2;padding:100px 0}
+.availability{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:30px;margin-bottom:32px}
+.pulse{height:7px;width:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent)}
+.hero h1{font-size:clamp(62px,10.5vw,125px);line-height:.91;letter-spacing:-8px;font-weight:800;margin-top:10px}
+.hero .outline{-webkit-text-stroke:1px #e8e9df;color:transparent}
+.hero-copy{max-width:520px;font-size:14px;color:var(--muted);line-height:1.95;margin-top:30px}
+.hero-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:33px}
+.hero-bottom{position:absolute;bottom:30px;right:6%;z-index:2}
+.hero-side{position:absolute;right:7%;top:32%;width:270px;height:300px;border:1px solid #ffffff13;display:flex;align-items:center;justify-content:center;transform:rotate(7deg);background:linear-gradient(145deg,#1c2416,#10110f 65%);box-shadow:0 30px 100px #000}
+.hero-side:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9ff9c,#668b3d 60%,#1c2814);filter:blur(1px);box-shadow:0 0 70px #c3f36b30}
+.hero-side-text{position:relative;z-index:1;text-align:center;font-weight:800;font-size:29px;letter-spacing:-2px}
+.hero-side-text small{display:block;font:10px var(--mono);letter-spacing:3px;color:#d8e9bb;margin-top:8px}
+
+/* Offer */
+.offer{background:var(--accent);color:#10140a;padding:27px 0;overflow:hidden}
+.offer-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.offer-label{font:10px var(--mono);letter-spacing:2px;color:#3b4a2a}
+.offer h2{font-size:clamp(20px,3.3vw,34px);font-weight:800;letter-spacing:-1.5px;margin-top:5px}
+.offer p{font-size:12px;color:#39472a;margin-top:5px}
+.offer .btn{background:#111;color:var(--accent);border-color:#111;white-space:nowrap}
+.offer .btn:hover{background:transparent;color:#111}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:70px}
+.about-copy{font-size:19px;line-height:1.95;color:#b6bbb1}
+.about-copy strong{color:var(--white)}
+.about-quote{border-left:2px solid var(--accent);padding:15px 20px;margin-top:28px;font-size:16px;font-weight:600;line-height:1.7}
+.about-details{border-top:1px solid var(--line)}
+.about-row{display:flex;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);font-size:11px}
+.about-row span:first-child{color:var(--muted)}
+.about-row strong{text-align:right}
+
+/* Services */
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.service-card{padding:29px;background:var(--panel);border:1px solid var(--line);transition:.3s;position:relative;overflow:hidden}
+.service-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.service-top{display:flex;justify-content:space-between;align-items:center}
+.service-number{font:11px var(--mono);color:var(--accent)}
+.service-icon{font-size:24px}
+.service-card h3{font-size:20px;margin:24px 0 11px;letter-spacing:-.5px}
+.service-card p{font-size:12px;color:var(--muted);line-height:1.9}
+.service-card ul{list-style:none;margin-top:20px;display:grid;gap:10px}
+.service-card li{font-size:11px;color:#c5c9bf}
+.service-card li:before{content:"↗";color:var(--accent);margin-right:10px}
+
+/* Software */
+.software-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.software-card{border:1px solid var(--line);background:var(--panel);padding:30px}
+.software-card h3{font-size:20px;margin:13px 0 8px}
+.software-card p{font-size:12px;color:var(--muted);line-height:1.8}
+.software-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}
+.software-list span{border:1px solid var(--line);padding:10px 12px;font-size:11px;color:#d6dacd}
+.software-card.featured{border-color:#53663c;background:linear-gradient(135deg,#192015,#111311)}
+
+/* Portfolio */
+.portfolio-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.work-card{border:1px solid var(--line);background:var(--panel);overflow:hidden;transition:.3s}
+.work-card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.work-image{height:260px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,#353025,#12130f)}
+.work-image:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#c3f36b3d,transparent 55%)}
+.work-image strong{font-size:38px;letter-spacing:-2px;z-index:1}
+.work-card:nth-child(2) .work-image{background:linear-gradient(135deg,#2d213b,#111)}
+.work-card:nth-child(3) .work-image{background:linear-gradient(135deg,#19313b,#111)}
+.work-card:nth-child(4) .work-image{background:linear-gradient(135deg,#44261e,#111)}
+.work-card:nth-child(2) .work-image:before{background:radial-gradient(circle,#c79aff45,transparent 60%)}
+.work-card:nth-child(3) .work-image:before{background:radial-gradient(circle,#8bdcff45,transparent 60%)}
+.work-card:nth-child(4) .work-image:before{background:radial-gradient(circle,#ffad8645,transparent 60%)}
+.work-info{padding:24px}
+.work-info h3{font-size:18px;margin:10px 0}
+.work-info p{font-size:12px;color:var(--muted);line-height:1.8}
+.work-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}
+.instagram-callout{margin-top:30px;padding:30px;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--panel)}
+.instagram-callout p{font-size:13px;color:var(--muted);margin-top:7px}
+
+/* Why */
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.why-card{padding:27px;border:1px solid var(--line);background:var(--panel)}
+.why-card .number{font:11px var(--mono);color:var(--accent)}
+.why-card h3{font-size:17px;margin:18px 0 9px}
+.why-card p{font-size:12px;color:var(--muted);line-height:1.9}
+.special-note{margin-top:25px;padding:23px;background:#c3f36b12;border:1px solid #c3f36b55;font-size:13px;line-height:1.8}
+.special-note strong{color:var(--accent)}
+
+/* Process */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.process-card{padding:24px 19px;background:var(--panel);border:1px solid var(--line)}
+.process-card .number{font:12px var(--mono);color:var(--accent)}
+.process-card h3{font-size:15px;margin:22px 0 10px}
+.process-card p{font-size:11px;color:var(--muted);line-height:1.9}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-top:55px}
+.check-card{border-top:1px solid var(--line);padding-top:25px}
+.check-card h3{font-size:18px;margin-bottom:20px}
+.check-card ul{list-style:none;display:grid;gap:13px}
+.check-card li{font-size:12px;color:var(--muted)}
+.check-card li:before{content:"✓";color:var(--accent);margin-right:11px}
+
+/* CTA */
+.final-cta{padding:100px 0;background:var(--accent);color:#10140b}
+.final-cta .mono{color:#46552f}
+.final-cta h2{font-size:clamp(45px,8vw,90px);letter-spacing:-5px;line-height:1;margin:25px 0}
+.final-cta p{font-size:13px;line-height:1.9;max-width:560px;color:#3e4a2e}
+.final-cta .btn{background:#10140b;color:var(--accent);border-color:#10140b;margin-top:28px}
+.final-cta .btn:hover{background:transparent;color:#10140b}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:40px}
+.contact-item{padding:22px;border:1px solid #647b40}
+.contact-item span{font:10px var(--mono);color:#506137}
+.contact-item h3{font-size:16px;margin-top:10px}
+
+/* Footer */
+footer{padding:30px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);font-size:10px}
+.footer-links{display:flex;gap:20px}
+.footer-links a:hover{color:var(--accent)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+ .nav-links{gap:15px}
+ .nav-links a{font-size:9px}
+ .hero-side{right:4%;width:210px;height:240px;opacity:.7}
+ .hero-side-text{font-size:23px}
+ .process-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+ nav{padding:0 6%}
+ .menu-btn{display:block}
+ .nav-links{display:none;position:absolute;top:76px;left:0;width:100%;background:#101210;padding:25px 7%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+ .nav-links.open{display:flex}
+ .nav-links a{font-size:12px}
+ .hero{min-height:650px}
+ .hero-content{padding:95px 0}
+ .hero h1{letter-spacing:-4px;font-size:clamp(58px,13vw,90px)}
+ .hero-side{width:130px;height:150px;right:5%;top:auto;bottom:90px;opacity:.45}
+ .hero-side:before{width:95px;height:95px}
+ .hero-side-text{font-size:15px}
+ .hero-side-text small{font-size:7px}
+ .hero-bottom{display:none}
+ .offer-inner{align-items:flex-start;flex-direction:column}
+ .section{padding:78px 0}
+ .section-head{align-items:flex-start;flex-direction:column}
+ .section-head h2{letter-spacing:-2px}
+ .about-grid{grid-template-columns:1fr;gap:35px}
+ .about-copy{font-size:16px}
+ .services-grid,.portfolio-grid,.software-grid,.why-grid{grid-template-columns:1fr}
+ .work-image{height:220px}
+ .process-grid{grid-template-columns:1fr 1fr}
+ .check-grid{grid-template-columns:1fr;gap:30px}
+ .instagram-callout{align-items:flex-start;flex-direction:column}
+ .final-cta h2{letter-spacing:-3px}
+ .contact-grid{grid-template-columns:1fr}
+ footer{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
 <nav>
-  <a class="logo" href="#home">J<span>.</span></a>
-
-  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
-
+  <a href="#home" class="logo">JAS<span>.</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
   <div class="nav-links" id="navLinks">
     <a href="#about">ABOUT</a>
-    <a href="#skills">EXPERTISE</a>
-    <a href="#work">PROJECTS</a>
-    <a href="#creative">CREATIVE</a>
+    <a href="#services">SERVICES</a>
+    <a href="#work">PORTFOLIO</a>
+    <a href="#software">TOOLS</a>
+    <a href="#process">PROCESS</a>
     <a href="#contact" class="nav-cta">LET'S TALK ↗</a>
   </div>
 </nav>
 
-<main>
-
-<section class="hero" id="home">
+<!-- HERO -->
+<header class="hero" id="home">
   <div class="container hero-content reveal">
-    <div class="availability mono">
-      <span class="dot"></span>
-      BUILDING · LEARNING · CREATING
+    <div class="availability">
+      <span class="pulse"></span>
+      <span class="mono">VIDEO EDITING · POST-PRODUCTION · DESIGN</span>
     </div>
 
     <h1>
-      THINK.<br>
-      <span class="outline">DESIGN.</span><br>
-      <span class="green">CREATE.</span>
+      YOUR STORY.<br>
+      <span class="outline">MY</span><br>
+      <span class="green">CRAFT.</span>
     </h1>
 
-    <p class="hero-description">
-      I'm Jaswanth — an engineering student exploring
-      the intersection of technology, software and visual creativity.
-      I love learning, experimenting and turning ideas into experiences.
+    <p class="hero-copy">
+      Transform your raw footage into captivating visual stories.
+      From cinematic edits and motion graphics to creative websites,
+      I help bring your ideas to life with quality that respects your budget.
     </p>
 
     <div class="hero-actions">
-      <a href="#work" class="primary-btn">EXPLORE MY WORK ↗</a>
-      <a href="#about" class="text-link">MORE ABOUT ME ↓</a>
+      <a href="#work" class="btn">VIEW MY WORK ↗</a>
+      <a href="#contact" class="btn btn-outline">START A PROJECT</a>
     </div>
   </div>
 
-  <div class="hero-index mono">PORTFOLIO / 2026</div>
+  <div class="hero-side">
+    <div class="hero-side-text">FRAME<br>BY FRAME.<small>CREATIVE STUDIO</small></div>
+  </div>
+  <div class="hero-bottom mono">CREATIVE SERVICES / JASWANTH / 2026</div>
+</header>
+
+<!-- FREE OFFER -->
+<section class="offer">
+  <div class="container offer-inner">
+    <div>
+      <div class="offer-label">A SPECIAL WELCOME OFFER / LIMITED PROMOTION</div>
+      <h2>YOUR FIRST VIDEO EDIT. COMPLETELY FREE.</h2>
+      <p>Try my editing service with your first eligible project. Let's create something amazing.</p>
+    </div>
+    <a href="#contact" class="btn">GRAB THE OFFER ↗</a>
+  </div>
 </section>
 
+<!-- ABOUT -->
 <section class="section" id="about">
   <div class="container reveal">
-    <div class="section-heading">
+    <div class="section-head">
       <div>
-        <div class="mono">01 / INTRODUCTION</div>
-        <h2>A LITTLE ABOUT ME.</h2>
+        <div class="eyebrow mono">01 / ABOUT THE CREATOR</div>
+        <h2>BEHIND THE<br>EDIT.</h2>
       </div>
-      <p>Curiosity drives everything I create.</p>
+      <p>Every frame tells a story. My job is to make sure yours is unforgettable.</p>
     </div>
 
     <div class="about-grid">
-      <p class="about-text">
-        I'm an <strong>EEE engineering student</strong>
-        with a growing passion for software development,
-        technology and creative media.
-        <br><br>
-        From experimenting with code to creating
-        cinematic visuals, I'm constantly exploring
-        new ways to bring ideas to life.
-      </p>
+      <div>
+        <p class="about-copy">
+          Hey, I'm <strong>Jaswanth</strong> — a video editor and
+          creative enthusiast passionate about transforming ordinary
+          footage into extraordinary visual experiences.
+          <br><br>
+          Whether it's a cinematic short film, an engaging Instagram
+          Reel, a promotional video or an animated visual, I focus on
+          storytelling, creative detail and making every second count.
+          <br><br>
+          I also explore motion design, digital branding and
+          AI-assisted website creation to offer a broader creative service.
+          My approach is collaborative: your vision always comes first.
+        </p>
+
+        <div class="about-quote">
+          "I don't just edit videos. I help stories find their visual voice."
+        </div>
+      </div>
 
       <div class="about-details">
-        <div class="detail">
-          <span>EDUCATION</span>
-          <strong>B.Tech — EEE</strong>
-        </div>
-        <div class="detail">
-          <span>INTEREST</span>
-          <strong>Software Development</strong>
-        </div>
-        <div class="detail">
-          <span>CREATIVE FIELD</span>
-          <strong>Video & Motion Design</strong>
-        </div>
-        <div class="detail">
-          <span>APPROACH</span>
-          <strong>Learn by Building</strong>
-        </div>
+        <div class="about-row"><span>NAME</span><strong>Jaswanth</strong></div>
+        <div class="about-row"><span>PRIMARY ROLE</span><strong>Video Editor</strong></div>
+        <div class="about-row"><span>CREATIVE FIELD</span><strong>Motion Design</strong></div>
+        <div class="about-row"><span>ADDITIONAL SERVICE</span><strong>Web Design</strong></div>
+        <div class="about-row"><span>EDITING STYLE</span><strong>Cinematic & Creative</strong></div>
+        <div class="about-row"><span>APPROACH</span><strong>Quality & Affordability</strong></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="skills">
+<!-- SERVICES -->
+<section class="section" id="services">
   <div class="container reveal">
-    <div class="section-heading">
+    <div class="section-head">
       <div>
-        <div class="mono">02 / WHAT I EXPLORE</div>
-        <h2>MY EXPERTISE.</h2>
+        <div class="eyebrow mono">02 / WHAT I OFFER</div>
+        <h2>CREATIVE<br>SERVICES.</h2>
       </div>
-      <p>A growing toolkit across development and creativity.</p>
+      <p>From the first cut to the final delivery, creative solutions for individuals, creators and businesses.</p>
     </div>
 
-    <div class="skills-grid">
-      <div class="skill">
-        <span class="number">01 / CODE</span>
-        <h3>HTML & CSS</h3>
-        <p>Learning responsive web design and interfaces.</p>
-      </div>
+    <div class="services-grid">
 
-      <div class="skill">
-        <span class="number">02 / CODE</span>
-        <h3>JavaScript</h3>
-        <p>Exploring interactive web experiences.</p>
-      </div>
+      <article class="service-card">
+        <div class="service-top"><span class="service-number">01 / VIDEO</span><span class="service-icon">🎬</span></div>
+        <h3>Video & Post-Production</h3>
+        <p>Turn your raw footage into polished, engaging videos with professional editing and storytelling.</p>
+        <ul>
+          <li>Cinematic video editing</li>
+          <li>Reels, Shorts & YouTube videos</li>
+          <li>Pre-wedding & wedding highlights</li>
+          <li>Functions & event aftermovies</li>
+          <li>Promotional & brand videos</li>
+          <li>Instagram trend edits</li>
+        </ul>
+      </article>
 
-      <div class="skill">
-        <span class="number">03 / CODE</span>
-        <h3>Python</h3>
-        <p>Building programming fundamentals.</p>
-      </div>
+      <article class="service-card">
+        <div class="service-top"><span class="service-number">02 / MOTION</span><span class="service-icon">✳</span></div>
+        <h3>Motion & Animation</h3>
+        <p>Bring your brand and ideas to life through movement, typography and visual effects.</p>
+        <ul>
+          <li>Logo animation</li>
+          <li>Intro & outro animation</li>
+          <li>Animated text & typography</li>
+          <li>Social media motion graphics</li>
+          <li>AI-assisted animation</li>
+          <li>3D animation experiments</li>
+        </ul>
+      </article>
 
-      <div class="skill">
-        <span class="number">04 / CREATIVE</span>
-        <h3>Premiere Pro</h3>
-        <p>Video editing and cinematic storytelling.</p>
-      </div>
+      <article class="service-card">
+        <div class="service-top"><span class="service-number">03 / WEB</span><span class="service-icon">⌘</span></div>
+        <h3>Web & Digital Design</h3>
+        <p>Modern digital experiences for creators and businesses through thoughtfully designed websites.</p>
+        <ul>
+          <li>Personal portfolio websites</li>
+          <li>Landing pages</li>
+          <li>Basic UI design</li>
+          <li>Creator websites</li>
+          <li>Cafe & hotel business websites</li>
+          <li>AI-assisted design workflows</li>
+        </ul>
+        <p style="margin-top:17px;color:var(--accent);font-size:10px">WEB DESIGN IS CREATED USING AI-ASSISTED WORKFLOWS.</p>
+      </article>
 
-      <div class="skill">
-        <span class="number">05 / CREATIVE</span>
-        <h3>After Effects</h3>
-        <p>Motion graphics and visual experimentation.</p>
-      </div>
+      <article class="service-card">
+        <div class="service-top"><span class="service-number">04 / BRANDING</span><span class="service-icon">◈</span></div>
+        <h3>Branding & Visual Identity</h3>
+        <p>Build a consistent visual identity that helps your brand stand out.</p>
+        <ul>
+          <li>Logo design</li>
+          <li>YouTube thumbnails</li>
+          <li>Social media post designs</li>
+          <li>Brand visual assets</li>
+          <li>Promotional graphics</li>
+        </ul>
+      </article>
 
-      <div class="skill">
-        <span class="number">06 / EXPERIMENT</span>
-        <h3>AI + Remotion</h3>
-        <p>Exploring AI-assisted video creation.</p>
-      </div>
+      <article class="service-card">
+        <div class="service-top"><span class="service-number">05 / INVITATIONS</span><span class="service-icon">✉</span></div>
+        <h3>Invitations & Creative Designs</h3>
+        <p>Make your special occasions memorable with custom digital creative designs.</p>
+        <ul>
+          <li>Wedding invitation videos</li>
+          <li>Marriage invitation designs</li>
+          <li>Function & event invitation videos</li>
+          <li>Digital e-invitations</li>
+        </ul>
+      </article>
+
+      <article class="service-card">
+        <div class="service-top"><span class="service-number">06 / ENHANCEMENT</span><span class="service-icon">✧</span></div>
+        <h3>Content Enhancement</h3>
+        <p>Improve the overall look, feel and quality of your video content.</p>
+        <ul>
+          <li>Colour grading & correction</li>
+          <li>Video enhancement & cleanup</li>
+          <li>Music sync & sound design</li>
+          <li>Subtitle & caption styling</li>
+          <li>Visual effects & transitions</li>
+        </ul>
+      </article>
+
+      <article class="service-card">
+        <div class="service-top"><span class="service-number">07 / CREATOR</span><span class="service-icon">◎</span></div>
+        <h3>Creator & Business Support</h3>
+        <p>Creative support for creators, small businesses and growing brands.</p>
+        <ul>
+          <li>Content editing for creators</li>
+          <li>Brand content editing</li>
+          <li>Social media-ready formats</li>
+          <li>Platform-optimised exports</li>
+        </ul>
+      </article>
+
+      <article class="service-card">
+        <div class="service-top"><span class="service-number">08 / DELIVERY</span><span class="service-icon">↗</span></div>
+        <h3>Technical & Delivery</h3>
+        <p>Reliable exports and organised delivery for your creative projects.</p>
+        <ul>
+          <li>Reels, YouTube & TV formats</li>
+          <li>High-resolution rendering</li>
+          <li>Project re-edits & revisions</li>
+          <li>Archive & backup delivery</li>
+        </ul>
+      </article>
+
     </div>
   </div>
 </section>
 
+<!-- PORTFOLIO -->
 <section class="section" id="work">
   <div class="container reveal">
-    <div class="section-heading">
+    <div class="section-head">
       <div>
-        <div class="mono">03 / SELECTED WORK</div>
-        <h2>PROJECTS.</h2>
+        <div class="eyebrow mono">03 / SELECTED CREATIVE WORK</div>
+        <h2>MY VIDEO<br>PORTFOLIO.</h2>
       </div>
-      <p>A collection of experiments and projects as I grow.</p>
+      <p>Diverse styles, one standard: attention to detail and visual storytelling.</p>
     </div>
 
-    <div class="project-grid">
-
-      <article class="project">
-        <div class="project-art">
-          <div class="art-orb"></div>
-          <span class="art-word">PORTFOLIO.</span>
-        </div>
-        <div class="project-info">
-          <span class="mono">01 / WEB DEVELOPMENT</span>
-          <h3>Personal Portfolio</h3>
-          <p>My first personal website, built to showcase my learning journey and creative interests.</p>
-          <div class="project-tags">
-            <span>HTML</span><span>CSS</span><span>JavaScript</span>
-          </div>
+    <div class="portfolio-grid">
+      <article class="work-card">
+        <div class="work-image"><strong>CINEMA.</strong></div>
+        <div class="work-info">
+          <div class="mono">01 / CORPORATE PROMOS</div>
+          <h3>Corporate & Brand Films</h3>
+          <p>Polished promotional videos designed to elevate a business and communicate its identity.</p>
+          <div class="work-tags"><span class="tag">Promotional</span><span class="tag">Colour Grading</span></div>
         </div>
       </article>
 
-      <article class="project">
-        <div class="project-art art-two">
-          <div class="art-orb"></div>
-          <span class="art-word">AI × VIDEO</span>
-        </div>
-        <div class="project-info">
-          <span class="mono">02 / EXPERIMENT</span>
-          <h3>AI Video Experiments</h3>
-          <p>Exploring AI-assisted editing, motion graphics and automated video workflows.</p>
-          <div class="project-tags">
-            <span>AI</span><span>Remotion</span><span>FFmpeg</span>
-          </div>
+      <article class="work-card">
+        <div class="work-image"><strong>REELS.</strong></div>
+        <div class="work-info">
+          <div class="mono">02 / SOCIAL MEDIA</div>
+          <h3>Short-Form Content</h3>
+          <p>Eye-catching Reels and Shorts with engaging pacing, captions and dynamic transitions.</p>
+          <div class="work-tags"><span class="tag">Instagram</span><span class="tag">Shorts</span></div>
         </div>
       </article>
 
-      <article class="project">
-        <div class="project-art art-three">
-          <div class="art-orb"></div>
-          <span class="art-word">ESP32.</span>
-        </div>
-        <div class="project-info">
-          <span class="mono">03 / IOT EXPERIMENT</span>
-          <h3>Smart Monitoring System</h3>
-          <p>An IoT learning project exploring ESP32, sensors and connected monitoring.</p>
-          <div class="project-tags">
-            <span>ESP32</span><span>IoT</span><span>Wokwi</span>
-          </div>
+      <article class="work-card">
+        <div class="work-image"><strong>MOMENTS.</strong></div>
+        <div class="work-info">
+          <div class="mono">03 / EVENTS</div>
+          <h3>Event Highlights</h3>
+          <p>Emotional visual storytelling that captures the atmosphere and important moments of an event.</p>
+          <div class="work-tags"><span class="tag">Events</span><span class="tag">Storytelling</span></div>
         </div>
       </article>
 
-      <article class="project">
-        <div class="project-art art-four">
-          <div class="art-orb"></div>
-          <span class="art-word">VISUALS.</span>
-        </div>
-        <div class="project-info">
-          <span class="mono">04 / CREATIVE WORK</span>
-          <h3>Video & Motion Design</h3>
-          <p>A developing collection of editing experiments, visual storytelling and motion graphics.</p>
-          <div class="project-tags">
-            <span>Premiere Pro</span><span>After Effects</span>
-          </div>
+      <article class="work-card">
+        <div class="work-image"><strong>STORIES.</strong></div>
+        <div class="work-info">
+          <div class="mono">04 / YOUTUBE</div>
+          <h3>YouTube Content</h3>
+          <p>Dynamic edits that maintain attention through clean cuts, audio, captions and visual effects.</p>
+          <div class="work-tags"><span class="tag">YouTube</span><span class="tag">Motion Graphics</span></div>
         </div>
       </article>
+    </div>
 
+    <div class="instagram-callout">
+      <div>
+        <div class="mono">MORE OF MY CREATIVE WORK</div>
+        <h3 style="margin-top:10px;font-size:20px">Explore my Instagram portfolio.</h3>
+        <p>Visit my Instagram page to see my editing experiments and latest work.</p>
+      </div>
+      <a class="btn" href="https://www.instagram.com/cinemaxx_404/" target="_blank" rel="noopener">VISIT INSTAGRAM ↗</a>
+    </div>
+    <p class="mono" style="margin-top:18px">PROJECT CATEGORIES ABOVE ARE SHOWCASES. REPLACE THE PLACEHOLDERS WITH ACTUAL VIDEO PREVIEWS.</p>
+  </div>
+</section>
+
+<!-- SOFTWARE -->
+<section class="section" id="software">
+  <div class="container reveal">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow mono">04 / CREATIVE TOOLKIT</div>
+        <h2>TOOLS OF<br>THE TRADE.</h2>
+      </div>
+      <p>Different projects need different creative workflows. Here are the tools in my editing toolkit.</p>
+    </div>
+
+    <div class="software-grid">
+      <div class="software-card">
+        <div class="mono">01 / EVERYDAY CREATIVE WORK</div>
+        <h3>Standard Projects</h3>
+        <p>For everyday editing, social media content and creative design tasks.</p>
+        <div class="software-list">
+          <span>CapCut Pro</span>
+          <span>Adobe Premiere Pro</span>
+          <span>Canva</span>
+          <span>AI Creative Tools</span>
+        </div>
+      </div>
+
+      <div class="software-card featured">
+        <div class="mono">02 / ADVANCED POST-PRODUCTION</div>
+        <h3>Advanced Projects</h3>
+        <p>For more complex editing, motion design and detailed post-production workflows.</p>
+        <div class="software-list">
+          <span>Adobe Premiere Pro</span>
+          <span>Adobe After Effects</span>
+          <span>Adobe Media Encoder</span>
+          <span>CapCut Pro</span>
+          <span>AI Creative Tools</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="studio" id="creative">
+<!-- WHY CHOOSE -->
+<section class="section" id="why">
   <div class="container reveal">
-    <div class="mono">04 / BEYOND THE CODE</div>
-    <h2>NOT JUST CODE.<br>ALSO CREATIVITY.</h2>
+    <div class="section-head">
+      <div>
+        <div class="eyebrow mono">05 / THE DIFFERENCE</div>
+        <h2>WHY WORK<br>WITH ME?</h2>
+      </div>
+      <p>Professional creative work should be accessible, collaborative and transparent.</p>
+    </div>
+
+    <div class="why-grid">
+      <article class="why-card">
+        <div class="number">01 / VALUE</div>
+        <h3>Quality Meets Affordability</h3>
+        <p>Get thoughtful editing and creative solutions at budget-conscious prices tailored to your project.</p>
+      </article>
+
+      <article class="why-card">
+        <div class="number">02 / FLEXIBILITY</div>
+        <h3>Flexible Packages</h3>
+        <p>Choose the level of editing and post-production that suits your content, goals and budget.</p>
+      </article>
+
+      <article class="why-card">
+        <div class="number">03 / COMMUNICATION</div>
+        <h3>Responsive Communication</h3>
+        <p>Clear project discussions, progress updates and a collaborative approach throughout the process.</p>
+      </article>
+
+      <article class="why-card">
+        <div class="number">04 / QUALITY</div>
+        <h3>Revision Support</h3>
+        <p>Reasonable revisions within the agreed project scope to help bring the final result closer to your vision.</p>
+      </article>
+    </div>
+
+    <div class="special-note">
+      <strong>FIRST-TIME CLIENT OFFER:</strong> Get your first eligible video editing project completely free.
+      Mention this website when contacting me to discuss the offer and project scope.
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" id="process">
+  <div class="container reveal">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow mono">06 / HOW IT WORKS</div>
+        <h2>FROM RAW<br>TO REMARKABLE.</h2>
+      </div>
+      <p>A simple, transparent workflow from the first conversation to the final delivery.</p>
+    </div>
+
+    <div class="process-grid">
+      <article class="process-card">
+        <div class="number">01 / DISCUSS</div>
+        <h3>Contact & Discuss</h3>
+        <p>Share your project idea, target audience, preferred style and deadline.</p>
+      </article>
+      <article class="process-card">
+        <div class="number">02 / PLAN</div>
+        <h3>Customised Quote</h3>
+        <p>Discuss the requirements, estimated timeline and transparent project pricing.</p>
+      </article>
+      <article class="process-card">
+        <div class="number">03 / CREATE</div>
+        <h3>Share Footage & Vision</h3>
+        <p>Provide your footage, references, music and other assets needed for the project.</p>
+      </article>
+      <article class="process-card">
+        <div class="number">04 / DELIVER</div>
+        <h3>Review & Perfect</h3>
+        <p>Review the draft, share feedback and receive the final agreed deliverables.</p>
+      </article>
+    </div>
+
+    <div class="check-grid">
+      <div class="check-card">
+        <h3>What You Need to Provide</h3>
+        <ul>
+          <li>Raw video footage in an agreed format</li>
+          <li>Project brief and creative goals</li>
+          <li>Music, logos and brand assets if needed</li>
+          <li>Reference videos or preferred styles</li>
+          <li>Approximate deadline requirements</li>
+        </ul>
+      </div>
+
+      <div class="check-card">
+        <h3>What You'll Receive</h3>
+        <ul>
+          <li>Professionally edited final video</li>
+          <li>Agreed resolution and format exports</li>
+          <li>Project files upon request and agreement</li>
+          <li>Reasonable revisions within project scope</li>
+          <li>Communication throughout the process</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="final-cta" id="contact">
+  <div class="container reveal">
+    <div class="mono">07 / LET'S CREATE SOMETHING</div>
+    <h2>HAVE A STORY?<br>LET'S MAKE IT<br>UNFORGETTABLE.</h2>
     <p>
-      I enjoy creating cinematic videos, experimenting with
-      motion graphics and exploring the possibilities of
-      technology in visual storytelling.
+      Don't let your raw footage sit unused. Whether you need a cinematic
+      edit, social media content, motion graphics or a website,
+      let's discuss your next creative project.
+      Start with a free consultation and let's bring your vision to life.
     </p>
-    <a href="#contact" class="studio-link">LET'S CREATE SOMETHING ↗</a>
-  </div>
-</section>
 
-<section class="section" id="journey">
-  <div class="container reveal">
-    <div class="section-heading">
-      <div>
-        <div class="mono">05 / THE PROCESS</div>
-        <h2>MY JOURNEY.</h2>
+    <a class="btn" href="https://www.instagram.com/cinemaxx_404/" target="_blank" rel="noopener">START A CONVERSATION ↗</a>
+
+    <div class="contact-grid">
+      <div class="contact-item">
+        <span>01 / INSTAGRAM</span>
+        <h3><a href="https://www.instagram.com/cinemaxx_404/" target="_blank" rel="noopener">@cinemaxx_404 ↗</a></h3>
       </div>
-      <p>Every project is another opportunity to learn.</p>
-    </div>
-
-    <div class="journey">
-      <div class="journey-item">
-        <span class="mono">01 / LEARN</span>
-        <h3>Build Foundations</h3>
-        <p>Learning programming, web development and new creative tools.</p>
+      <div class="contact-item">
+        <span>02 / EMAIL</span>
+        <h3><a href="mailto:YOUR_EMAIL@example.com">Send an Email ↗</a></h3>
       </div>
-
-      <div class="journey-item">
-        <span class="mono">02 / EXPLORE</span>
-        <h3>Experiment Often</h3>
-        <p>Testing ideas, discovering workflows and learning through practice.</p>
+      <div class="contact-item">
+        <span>03 / GITHUB</span>
+        <h3><a href="https://github.com/jashujaswanth90-cyber" target="_blank" rel="noopener">Creative Projects ↗</a></h3>
       </div>
-
-      <div class="journey-item">
-        <span class="mono">03 / CREATE</span>
-        <h3>Make It Real</h3>
-        <p>Turning what I learn into practical projects and experiences.</p>
+      <div class="contact-item">
+        <span>04 / AVAILABILITY</span>
+        <h3>Discuss Your Project</h3>
       </div>
     </div>
   </div>
 </section>
-
-<section class="contact-section" id="contact">
-  <div class="container reveal">
-    <div class="mono">06 / HAVE AN IDEA?</div>
-    <h2>LET'S MAKE<br><span>IT HAPPEN.</span></h2>
-    <p class="contact-description">
-      Interested in technology, creative projects or collaboration?
-      Feel free to connect with me.
-    </p>
-
-    <a class="primary-btn"
-       href="https://github.com/jashujaswanth90-cyber"
-       target="_blank" rel="noopener noreferrer">
-       FIND ME ON GITHUB ↗
-    </a>
-  </div>
-</section>
-
-</main>
 
 <footer class="container">
-  <span>© <span id="year"></span> JASWANTH. ALL RIGHTS RESERVED.</span>
-  <span>DESIGNED WITH CURIOSITY & BUILT WITH CODE.</span>
+  <div>© <span id="year"></span> JASWANTH. YOUR VISION, MY CRAFT.</div>
+  <div class="footer-links">
+    <a href="#home">BACK TO TOP ↑</a>
+    <a href="https://www.instagram.com/cinemaxx_404/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+  </div>
 </footer>
 
 <script>
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-  menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
-    menuToggle.textContent =
-      navLinks.classList.contains("open") ? "×" : "☰";
+menuBtn.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("open");
+  menuBtn.textContent = open ? "×" : "☰";
+  menuBtn.setAttribute("aria-expanded", String(open));
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+    menuBtn.setAttribute("aria-expanded", "false");
   });
+});
 
-  document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuToggle.textContent = "☰";
-    });
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
   });
+}, {threshold:0.12});
 
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  document.querySelectorAll(".reveal").forEach(element => {
-    observer.observe(element);
-  });
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 </script>
 
 </body>
