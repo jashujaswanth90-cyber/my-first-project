@@ -1,0 +1,783 @@
+.line-spiral-container{position:relative;width:100%;height:100%;overflow:hidden}.line-spiral-canvas{position:absolute;top:0;right:0;bottom:0;left:0;display:block;width:100%;height:100%}
+
+/* ==== 3D GLASS ICON STYLES ==== */
+
+/* Base 3D glass icon class */
+.glass-icon {
+  position: relative;
+  display: inline-block;
+  border-radius: calc(8px + 2vmin);
+  background: rgba(24, 36, 59, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+/* Gold highlight gradient overlay */
+.glass-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(233, 196, 91, 0.15), transparent 50%);
+  pointer-events: none;
+}
+
+/* Soft internal lighting inset */
+.glass-icon::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  pointer-events: none;
+}
+
+/* 3D Rotation animation - 20s continuous */
+@keyframes glass-rotate-20s {
+  0% { transform: rotate3d(0, 0, 1, 0deg) translateZ(20px); }
+  100% { transform: rotate3d(0, 0, 1, 360deg) translateZ(20px); }
+}
+
+/* Gentle floating animation */
+@keyframes glass-float {
+  0%, 100% { transform: translateY(0) rotate3d(0, 0, 1, 0deg); }
+  50% { transform: translateY(-20px) rotate3d(0.5, 0.5, 0, 180deg); }
+}
+
+/* Perspective tilting animation */
+@keyframes glass-tilt {
+  0%, 100% { transform: rotate3d(0, 1, 0, 0deg); }
+  50% { transform: rotate3d(0, 1, 0, 15deg); }
+}
+
+/* Hover-enhanced rotation */
+@keyframes glass-hover-rotate {
+  0% { transform: rotate3d(0, 0, 1, 0deg) translateZ(20px); }
+  100% { transform: rotate3d(0, 0, 1, 360deg) translateZ(25px); }
+}
+
+/* Gold glow pulse */
+@keyframes glass-gold-glow {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(233, 196, 91, 0.3)); }
+  50% { filter: drop-shadow(0 0 20px rgba(233, 196, 91, 0.5)) drop-shadow(0 0 30px rgba(233, 196, 91, 0.2)); }
+}
+
+/* Sky blue glow pulse */
+@keyframes glass-blue-glow {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(127, 178, 255, 0.3)); }
+  50% { filter: drop-shadow(0 0 20px rgba(127, 178, 255, 0.5)) drop-shadow(0 0 30px rgba(127, 178, 255, 0.15)); }
+}
+
+/* Service icon hover lift */
+.glass-icon:hover {
+  transform: translateY(-4px) rotate3d(0, 1, 0, 5deg);
+  box-shadow:
+    0 20px 40px rgba(233, 196, 91, �.15),
+    0 0 30px rgba(233, 196, 91, 0.3);
+}
+
+/* Toolkit icon hover */
+.glass-icon.toolkit:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(233, 196, 91, 0.2);
+}
+
+/* Why-card icon hover */
+.glass-icon.why-card:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 16px rgba(233, 196, 91, 0.2);
+}
+
+/* Contact icon hover */
+.glass-icon.contact:hover {
+  transform: translateY(-4px) scale(1.1);
+  box-shadow: 0 0 25px rgba(233, 196, 91, 0.4), 0 0 45px rgba(233, 196, 91, 0.2);
+}
+
+/* Reduced motion - disable animations */
+@media (prefers-reduced-motion: reduce) {
+  .glass-icon {
+    animation: none !important;
+    transition: transform 0.01ms !important, box-shadow 0.01ms !important;
+  }
+  .glass-icon::before,
+  .glass-icon::after {
+    display: none !important;
+  }
+  .glass-icon:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Hover tilt on non-reduced motion */
+.glass-icon:not(:hover):not(.animate-rotate) {
+  animation: glass-tilt 20s ease-in-out infinite alternate;
+}
+
+/* Animation wrapper for hover control */
+.glass-icon.animate-rotate {
+  animation: glass-hover-rotate 20s linear infinite;
+}
+
+/* Hero floating elements enhanced */
+.float-1.glass,
+.float-2.glass,
+.float-3.glass {
+  position: absolute;
+  border-radius: 50%;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Service-Specific 3D Glass Variations */
+
+/* Video & Post-Production - Electric Blue & Gold */
+.service-icon.video {
+  background: rgba(47, 107, 255, 0.9);
+  filter: drop-shadow(0 0 10px rgba(47, 107, 255, 0.4));
+}
+.service-icon.video::before {
+  background: linear-gradient(135deg, rgba(233, 196, 91, 0.2), transparent 50%);
+}
+.service-icon.video::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+/* Motion & Animation - Sky Blue */
+.service-icon.motion {
+  background: rgba(127, 178, 255, 0.9);
+  filter: drop-shadow(0 0 10px rgba(127, 178, 255, 0.4));
+}
+.service-icon.motion::before {
+  background: linear-gradient(135deg, rgba(233, 196, 91, 0.2), transparent 50%);
+}
+.service-icon.motion::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+/* Web & Digital Design - Electric Blue */
+.service-icon.web {
+  background: rgba(47, 107, 255, 0.9);
+  filter: drop-shadow(0 0 10px rgba(47, 107, 255, 0.4));
+}
+.service-icon.web::before {
+  background: linear-gradient(135deg, rgba(233, 196, 91, 0.2), transparent 50%);
+}
+.service-icon.web::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+/* Branding & Visual Identity - Gold */
+.service-icon.branding {
+  background: rgba(233, 196, 91, 0.9);
+  color: rgba(8, 13, 28, 0.9);
+  filter: drop-shadow(0 0 10px rgba(233, 196, 91, 0.4));
+}
+.service-icon.branding::before {
+  background: linear-gradient(135deg, rgba(47, 107, 255, 0.15), transparent 50%);
+}
+.service-icon.branding::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+/* Invitations & Creative Designs - Sky Blue to Gold */
+.service-icon.invitations {
+  background: linear-gradient(135deg, rgba(127, 178, 255, 0.8), rgba(233, 196, 91, 0.8));
+  filter: drop-shadow(0 0 10px rgba(233, 196, 91, 0.3));
+}
+.service-icon.invitations::before {
+  background: linear-gradient(135deg, rgba(233, 196, 91, 0.2), transparent 50%);
+}
+.service-icon.invitations::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+/* Content Enhancement - Gold */
+.service-icon.enhancement {
+  background: rgba(233, 196, 91, 0.9);
+  color: rgba(8, 13, 28, 0.9);
+  filter: drop-shadow(0 0 10px rgba(233, 196, 91, 0.4));
+}
+.service-icon.enhancement::before {
+  background: linear-gradient(135deg, rgba(47, 107, 255, 0.15), transparent 50%);
+}
+.service-icon.enhancement::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+/* Creator & Business Support - Sky Blue */
+.service-icon.creator {
+  background: rgba(127, 178, 255, 0.9);
+  filter: drop-shadow(0 0 10px rgba(127, 178, 255, 0.4));
+}
+.service-icon.creator::before {
+  background: linear-gradient(135deg, rgba(233, 196, 91, 0.2), transparent 50%);
+}
+.service-icon.creator::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+/* Technical & Delivery - Electric Blue */
+.service-icon.technical {
+  background: rgba(47, 107, 255, 0.9);
+  filter: drop-shadow(0 0 10px rgba(47, 107, 255, 0.4));
+}
+.service-icon.technical::before {
+  background: linear-gradient(135deg, rgba(233, 196, 91, 0.2), transparent 50%);
+}
+.service-icon.technical::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+/* ============================================================
+   SECTION-SPECIFIC STYLES
+   ============================================================ */
+
+/* Services Section - 3D Glass Service Cards */
+.services .service-card {
+  position: relative;
+  overflow: visible;
+}
+
+.services .service-card .service-icon {
+  position: relative;
+  z-index: 1;
+  filter: none !important;
+  -webkit-filter: none !important;
+  box-shadow: none !important;
+}
+
+.services .service-card .service-icon.glass {
+  background: rgba(24, 36, 59, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: glass-rotate-20s 20s linear infinite,
+             glass-float 8s ease-in-out infinite alternate;
+}
+
+.services .service-card .service-icon.glass:hover {
+  transform: translateY(-4px) rotate3d(0, 1, 0, 5deg);
+  box-shadow:
+    0 20px 40px rgba(233, 196, 91, 0.15),
+    0 0 30px rgba(233, 196, 91, 0.3);
+}
+
+/* Service icon container - glass style background */
+.services .service-card .service-icon.glass {
+  background: rgba(24, 36, 59, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  animation: glass-rotate-20s 20s linear infinite,
+             glass-float 8s ease-in-out infinite alternate;
+}
+
+.services .service-card .service-icon.glass:hover {
+  transform: translateY(-4px) rotate3d(0, 1, 0, 5deg);
+  box-shadow:
+    0 20px 40px rgba(233, 196, 91, 0.15),
+    0 0 30px rgba(233, 196, 91, 0.3);
+}
+
+/* Service icon colors by type - matching HTML class structure */
+.services .service-card .service-icon.video.glass {
+  background: rgba(47, 107, 255, 0.9);
+  filter: drop-shadow(0 0 10px rgba(47, 107, 255, 0.4));
+}
+.services .service-card .service-icon.motion.glass {
+  background: rgba(127, 178, 255, 0.9);
+  filter: drop-shadow(0 0 10px rgba(127, 178, 255, 0.4));
+}
+.services .service-card .service-icon.web.glass {
+  background: rgba(47, 107, 255, 0.9);
+  filter: drop-shadow(0 0 10px rgba(47, 107, 255, 0.4));
+}
+.services .service-card .service-icon.branding.glass {
+  background: rgba(233, 196, 91, 0.9);
+  filter: drop-shadow(0 0 10px rgba(233, 196, 91, 0.4));
+}
+.services .service-card .service-icon.invitations.glass {
+  background: linear-gradient(135deg, rgba(127, 178, 255, 0.8), rgba(233, 196, 91, 0.8));
+  filter: drop-shadow(0 0 10px rgba(233, 196, 91, 0.3));
+}
+.services .service-card .service-icon.enhancement.glass {
+  background: rgba(233, 196, 91, 0.9);
+  filter: drop-shadow(0 0 10px rgba(233, 196, 91, 0.4));
+}
+.services .service-card .service-icon.creator.glass {
+  background: rgba(127, 178, 255, 0.9);
+  filter: drop-shadow(0 0 10px rgba(127, 178, 255, 0.4));
+}
+.services .service-card .service-icon.technical.glass {
+  background: rgba(47, 107, 255, 0.9);
+  filter: drop-shadow(0 0 10px rgba(47, 107, 255, 0.4));
+}
+
+/* Reduced motion for services */
+@media (prefers-reduced-motion: reduce) {
+  .services .service-card .service-icon.glass {
+    animation: none !important;
+  }
+  .services .service-card .service-icon.glass:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .services .service-card .service-icon svg {
+    transition: none !important;
+  }
+}
+
+/* Workflow Section - Numbers only, no decorative circles */
+.workflow .workflow-step .number {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 48px;
+  line-height: 48px;
+  font-size: 48px;
+  color: var(--fg);
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 16px;
+}
+
+.workflow .workflow-step .number:hover {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow .workflow-step .number {
+    animation: none !important;
+  }
+  .workflow .workflow-step .number:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* About Section - Enhanced Profile Circle */
+.about .profile-circle {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-sky));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+  filter: drop-shadow(0 0 15px rgba(233, 196, 91, 0.2));
+  animation: gold-pulse-subtle 6s ease-in-out infinite;
+  position: relative;
+}
+
+.about .profile-circle::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-gold);
+  opacity: 0.3;
+  animation: pulse-ring 3s ease-out infinite;
+}
+
+.about .profile-circle.glass {
+  background: rgba(24, 36, 59, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: glass-rotate-20s 20s linear infinite alternate,
+             glass-float 8s ease-in-out infinite alternate;
+}
+
+.about .profile-circle.glass::before {
+  background: linear-gradient(135deg, rgba(233, 196, 91, 0.2), transparent 50%);
+}
+
+.about .profile-circle.glass::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  pointer-events: none;
+}
+
+.about .profile-circle.glass span {
+  position: relative;
+  z-index: 2;
+  color: rgba(8, 13, 28, 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about .profile-circle.glass {
+    animation: none !important;
+  }
+  .about .profile-circle.glass::before {
+    animation: none !important;
+  }
+}
+
+/* Portfolio Section - 3D Glass Hover Overlays */
+.portfolio .portfolio-card .portfolio-img {
+  transition: transform 0.6s;
+  border-radius: 0;
+}
+
+.portfolio .portfolio-card:hover .portfolio-img {
+  transform: scale(1.05);
+}
+
+/* Small 3D glass icon on portfolio card hover */
+.portfolio .portfolio-card .portfolio-icon {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: rgba(24, 36, 59, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--fg);
+  will-change: opacity;
+}
+
+.portfolio .portfolio-card:hover .portfolio-icon {
+  opacity: 1;
+}
+
+.portfolio .portfolio-card:hover .portfolio-icon {
+  transform: translateY(-2px) rotate3d(0, 1, 0, 5deg);
+  box-shadow: 0 8px 16px rgba(233, 196, 91, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio .portfolio-card .portfolio-icon {
+    display: none !important;
+  }
+  .portfolio .portfolio-card:hover .portfolio-icon {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Contact Section - 3D Glass Email Icon */
+.contact .contact-icon {
+  position: relative;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background: rgba(24, 36, 59, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+  animation: glass-rotate-20s 20s linear infinite alternate;
+  flex-shrink: 0;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.contact .contact-icon:hover {
+  transform: translateY(-2px) scale(1.1);
+  box-shadow: 0 0 25px rgba(233, 196, 91, 0.4), 0 0 45px rgba(233, 196, 91, 0.2);
+}
+
+.contact .contact-icon svg {
+  width: 16px;
+  height: 16px;
+  color: var(--fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact .contact-icon {
+    animation: none !important;
+  }
+  .contact .contact-icon:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Footer - 3D Glass Hover Effects */
+.footer-links a:hover {
+  color: var(--accent-gold);
+  text-shadow: 0 0 10px rgba(233, 196, 91, 0.4);
+}
+
+.footer-cta:hover {
+  background: var(--accent-gold);
+  color: var(--bg);
+  box-shadow: 0 0 25px rgba(233, 196, 91, 0.5);
+}
+
+/* Reduced motion for footer */
+@media (prefers-reduced-motion: reduce) {
+  .footer-links a:hover {
+    text-shadow: none;
+  }
+  .footer-cta:hover {
+    box-shadow: none;
+  }
+}
+
+/* Hero Floating Elements - 3D Glass Enhancement */
+.hero .floating-element.glass-3d {
+  position: absolute;
+  border-radius: 50%;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero .floating-element.glass-3d.float-1 {
+  width: 200px;
+  height: 200px;
+  top: 20%;
+  left: -10%;
+  animation: glass-float 8s ease-in-out infinite alternate,
+             gold-glow-soft 8s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 10px rgba(233, 196, 91, 0.3));
+}
+
+.hero .floating-element.glass-3d.float-2 {
+  width: 150px;
+  height: 150px;
+  top: 60%;
+  right: -5%;
+  animation: glass-float 10s ease-in-out infinite alternate,
+             gold-glow-soft 10s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 10px rgba(233, 196, 91, 0.3));
+}
+
+.hero .floating-element.glass-3d.float-3 {
+  width: 80px;
+  height: 80px;
+  top: 15%;
+  left: 10%;
+  animation: glass-float 6s ease-in-out infinite alternate,
+             gold-glow-soft 6s ease-in-out infinite alternate;
+  border: 1px solid rgba(233, 196, 91, 0.5);
+  filter: drop-shadow(0 0 10px rgba(233, 196, 91, 0.3));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .floating-element.glass-3d {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   ICON SPECIFIC STYLS - SVG EMBEDS
+   ============================================================ */
+
+/* ============================================================
+   ICON SPECIFIC STYLES - SVG EMBEDS
+   ============================================================ */
+
+/* Override inline SVG styles - service icons */
+.services .service-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor !important;
+  color: var(--fg) !important;
+  transition: transform 0.3s ease;
+}
+
+/* Service icons - Main light color: #F2F5FF (var(--fg)) */
+.services .service-icon.video svg { color: var(--fg) !important; }
+.services .service-icon.web svg { color: var(--fg) !important; }
+.services .service-icon.creator svg { color: var(--fg) !important; }
+.services .service-icon.technical svg { color: var(--fg) !important; }
+
+/* Service icons - Gold accents: #E9C45B (var(--accent-gold)) */
+.services .service-icon.branding svg { color: var(--accent-gold) !important; }
+.services .service-icon.enhancement svg { color: var(--accent-gold) !important; }
+
+/* Service icons - Sky blue: #7FB2FF (var(--accent-sky)) */
+.services .service-icon.motion svg { color: var(--accent-sky) !important; }
+.services .service-icon.invitations svg { color: var(--accent-sky) !important; }
+
+/* Toolkit icons - override inline style="color: var(--bg)" */
+.toolkit-item svg {
+  color: var(--fg) !important;
+  fill: currentColor !important;
+}
+
+/* Why-card icons - override inline style="color: var(--bg)" */
+.why-card svg {
+  color: var(--fg) !important;
+  fill: currentColor !important;
+}
+
+/* Contact icon - Main light color */
+.contact .contact-icon svg {
+  color: var(--fg) !important;
+  fill: currentColor !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-icon svg {
+    transition: transform 0.01ms !important;
+  }
+  .glass-icon:hover svg {
+    transform: none !important;
+    scale: 1 !important;
+  }
+}
+
+/* ============================================================
+   RADAR CHART - Creative Skills Visualization
+   ============================================================ */
+
+.skills-radar .radar-chart-container {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 24px;
+}
+
+.skills-radar .radar-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.skills-radar .radar-skill {
+  fill: rgba(79, 173, 255, 0.3);
+  stroke: #4f65ff;
+  stroke-width: 2;
+  opacity: 0;
+  transform-origin: center;
+}
+
+.skills-radar .radar-grid {
+  opacity: 0.5;
+}
+
+/* Animate radar on enter */
+.skills-radar .radar-skill.animate {
+  animation: radar-draw 1s ease-out forwards;
+}
+
+@keyframes radar-draw {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================================================
+   PORTFOLIO BAR CHART
+   ============================================================ */
+
+.portfolio-chart .bar-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.portfolio-chart .bar-item.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.portfolio-chart .bar-fill {
+  transition: width 0.8s ease;
+}
+
+.portfolio-chart .bar-fill.animate {
+  transition: width 1s ease;
+}
+
+/* Bar chart animation delay */
+.portfolio-chart .bar-item:nth-child(1) { transition-delay: 0.1s; }
+.portfolio-chart .bar-item:nth-child(2) { transition-delay: 0.2s; }
+.portfolio-chart .bar-item:nth-child(3) { transition-delay: 0.3s; }
+.portfolio-chart .bar-item:nth-child(4) { transition-delay: 0.4s; }
+.portfolio-chart .bar-item:nth-child(5) { transition-delay: 0.5s; }
+
+
+/* ============================================================
+   SERVICE DONUT CHART
+   ============================================================ */
+
+.services-donut .donut-svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: rotate(5deg);
+}
+
+.services-donut .donut-segment {
+  transition: stroke-dashoffset 0.8s ease;
+  stroke-dasharray: 251;
+  stroke-dashoffset: 251;
+}
+
+.services-donut .donut-svg.animate .donut-segment {
+  animation: donut-draw 1s ease-out forwards;
+}
+
+@keyframes donut-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.services-donut .donut-svg.animate circle {
+  opacity: 1;
+  animation: donut-fade 0.5s ease-out 0.8s forwards;
+}
+
+@keyframes donut-fade {
+  to { opacity: 1; }
+}
+
+/* ============================================================
+   STATISTICS SECTION
+   ============================================================ */
+
+.stats-section .stat-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.stats-section .stat-item.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stats-section .stat-number {
+  transition: opacity 0.5s ease;
+}
+
+/* Counter animation */
+@keyframes countUp {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
